@@ -155,22 +155,18 @@ def save_poster(fr, name, tier):
 
 # ---------- Drehbuch ----------
 # Geschichte (wie 11eleven): EIN Film läuft durch, beim Scrollen wechselt nur der Text.
-# Sechs Fotos, kurze Einstellungen mit weicher Überblendung, das Ende blendet nahtlos in den Anfang.
+# Vier Fotos, kurze Einstellungen mit weicher Überblendung, das Ende blendet nahtlos in den Anfang.
 FADE = 0.9
 FILMS = {  # name: (Desktop-Shots, Handy-Shots)
     "story": (
         [Shot("gin.png", 4, 1.04, 1.12, (.30, .52), (.46, .50)),
          Shot("5.webp", 4, 1.03, 1.12, (.50, .50), (.50, .36)),
          Shot("flaschen.jpg", 4, 1.05, 1.13, (.25, .55), (.45, .50)),
-         Shot("leuchter.jpg", 4, 1.00, 1.09, (.50, .47), (.50, .40)),
-         Shot("lampen.jpg", 4, 1.03, 1.11, (.40, .50), (.52, .45)),
-         Shot("3.webp", 4, 1.02, 1.10, (.50, .55), (.54, .42))],
+         Shot("lampen.jpg", 4, 1.03, 1.11, (.40, .50), (.52, .45))],
         [Shot("gin.png", 4, 1.02, 1.10, (.22, .52), (.36, .50)),
          Shot("5.webp", 4, 1.02, 1.10, (.50, .48), (.50, .34)),
          Shot("flaschen.jpg", 4, 1.02, 1.09, (.18, .55), (.30, .50)),
-         Shot("leuchter.jpg", 4, 1.02, 1.10, (.50, .50), (.50, .42)),
-         Shot("lampen.jpg", 4, 1.02, 1.09, (.30, .50), (.40, .45)),
-         Shot("3.webp", 4, 1.02, 1.10, (.50, .55), (.54, .42))],
+         Shot("lampen.jpg", 4, 1.02, 1.09, (.30, .50), (.40, .45))],
     ),
 }
 
