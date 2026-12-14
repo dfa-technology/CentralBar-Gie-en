@@ -53,7 +53,7 @@ const tier = small ? "m"
   : "hd";
 const posterTier = small ? "m" : "hd";
 let videosPaused = reduce || sessionStorage.getItem("cb-videos") === "off";
-const MV = "7"; // Medien-Version: neue Videos umgehen alte Browser-Caches
+const MV = "8"; // Medien-Version: neue Videos umgehen alte Browser-Caches
 const vids = $$("video[data-v]");
 vids.forEach((v) => { v.muted = true; v.poster = `/media/video/${v.dataset.v}-${posterTier}.webp?v=${MV}`; });
 function ensureSrc(v) { if (!v.getAttribute("src")) { v.src = `/media/video/${v.dataset.v}-${tier}.mp4?v=${MV}`; v.load(); } }
