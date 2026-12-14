@@ -53,9 +53,10 @@ const tier = small ? "m"
   : "hd";
 const posterTier = small ? "m" : "hd";
 let videosPaused = reduce || sessionStorage.getItem("cb-videos") === "off";
+const MV = "6"; // Medien-Version: neue Videos umgehen alte Browser-Caches
 const vids = $$("video[data-v]");
-vids.forEach((v) => { v.muted = true; v.poster = `/media/video/${v.dataset.v}-${posterTier}.webp`; });
-function ensureSrc(v) { if (!v.getAttribute("src")) { v.src = `/media/video/${v.dataset.v}-${tier}.mp4`; v.load(); } }
+vids.forEach((v) => { v.muted = true; v.poster = `/media/video/${v.dataset.v}-${posterTier}.webp?v=${MV}`; });
+function ensureSrc(v) { if (!v.getAttribute("src")) { v.src = `/media/video/${v.dataset.v}-${tier}.mp4?v=${MV}`; v.load(); } }
 function tryPlay(v) { if (videosPaused) return; ensureSrc(v); v.play().catch(() => {}); }
 // Normale Videos: nur abspielen, wenn sichtbar. Geschichte-Videos steuert die Szene.
 const io = new IntersectionObserver((entries) => entries.forEach((en) => {
@@ -181,13 +182,13 @@ if (!reduce) {
       sv.forEach((v, k) => {
         v._active = k === i;
         if (k === i) tryPlay(v);
-        else if (k === i + 1) ensureSrc(v); // nächste Szene vorladen
+        else if (k === i + 1 || k === i - 1) { ensureSrc(v); v.pause(); } // Nachbarn vorladen
         else v.pause();
       });
     };
     const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: story, start: "top top", end: "bottom bottom", scrub: small ? true : 0.5,
+        trigger: story, start: "top top", end: "bottom bottom", scrub: small ? 0.35 : 0.8,
         onUpdate: (st) => setActive(Math.min(scenes.length - 1, Math.round(st.progress * (scenes.length - 1)))),
         onToggle: (st) => { if (!st.isActive) sv.forEach((v) => v.pause()); else if (sv[active]) tryPlay(sv[active]); },
       },
@@ -195,8 +196,9 @@ if (!reduce) {
     scenes.forEach((s, i) => {
       const line = s.querySelector(".story__line");
       if (i > 0) tl.fromTo(s, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "none" }, i - 0.5);
-      tl.fromTo(line, { y: 30, autoAlpha: i === 0 ? 1 : 0 }, { y: -30, autoAlpha: 1, duration: 1, ease: "none" }, i - 0.5);
-      if (i < scenes.length - 1) tl.to(line, { autoAlpha: 0, duration: 0.25, ease: "none" }, i + 0.25);
+      // Satz gleitet weich herein, steht ruhig, gleitet weich hinaus
+      tl.fromTo(line, { y: i === 0 ? 0 : 60, autoAlpha: i === 0 ? 1 : 0 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: "power2.out" }, i - 0.45);
+      if (i < scenes.length - 1) tl.to(line, { y: -60, autoAlpha: 0, duration: 0.4, ease: "power2.in" }, i + 0.15);
       // Leichter Zoom nur am Desktop – auf dem Handy kostet das Skalieren von Video zu viel
       if (!small) tl.fromTo(s.querySelector("video"), { scale: 1.06 }, { scale: 1, duration: 1.5, ease: "none" }, i - 0.5);
     });
@@ -219,31 +221,28 @@ if (!reduce) {
   }
 
   $$("[data-fade]").forEach((el) => {
-    gsap.from(el, { autoAlpha: 0, y: 40, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+    gsap.from(el, { autoAlpha: 0, y: 36, duration: 1.3, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } });
+  });
+  // Große Zeilen gleiten aus einer Maske nach oben (ohne Rucken, nur transform)
+  $$("[data-mask]").filter((el) => !el.closest("[data-fact]")).forEach((el) => {
+    gsap.fromTo(el.firstElementChild, { yPercent: 110 }, { yPercent: 0, duration: 1.5, ease: "expo.out",
+      scrollTrigger: { trigger: el, start: "top 88%", once: true } });
   });
 
   /* Fakten: kleine Zeile, dann große Zeile */
   $$("[data-fact]").forEach((el) => {
-    gsap.from([el.querySelector(".fact__small"), el.querySelector(".fact__big")], { autoAlpha: 0, y: 50, duration: 1.1, stagger: 0.12, ease: "expo.out",
-      scrollTrigger: { trigger: el, start: "top 82%", once: true } });
+    gsap.timeline({ scrollTrigger: { trigger: el, start: "top 85%", once: true } })
+      .from(el.querySelector(".fact__small"), { autoAlpha: 0, y: 24, duration: 1.1, ease: "expo.out" }, 0)
+      .fromTo(el.querySelector(".fact__big > span"), { yPercent: 110 }, { yPercent: 0, duration: 1.6, ease: "expo.out" }, 0.08);
   });
 
   /* Reservierung (11eleven): Fotos fliegen zur Collage zusammen, Collage zoomt bis das Mittelbild füllt */
   const reserve = $("[data-reserve]");
   if (reserve) {
-    const pieces = $$(".cp", reserve);
-    // Jedes Foto kommt von weiter außen (weg vom Mittelpunkt) und blendet auf
-    const out = (el) => {
-      const W = reserve.clientWidth, H = window.innerHeight;
-      const cx = el.offsetLeft + el.offsetWidth / 2 - W / 2, cy = el.offsetTop + el.offsetHeight / 2 - H / 2;
-      return { x: cx * 0.45, y: cy * 0.45 };
-    };
-    gsap.timeline({ scrollTrigger: { trigger: reserve, start: "top 70%", end: small ? "top -95%" : "top -135%", scrub: small ? true : 0.6, invalidateOnRefresh: true } })
-      .fromTo(pieces, { x: (i, el) => out(el).x, y: (i, el) => out(el).y, autoAlpha: 0 },
-        { x: 0, y: 0, autoAlpha: 1, ease: "power2.out", duration: 0.9, stagger: 0.035 }, 0)
-      .fromTo(".reserve__text", { autoAlpha: 0, y: 40 }, { autoAlpha: 0, y: 40, duration: 0.01 }, 0)
-      .fromTo("[data-collage]", { scale: 0.4 }, { scale: 1, ease: "power2.inOut", duration: 2 }, 1)
-      .to(".reserve__text", { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out" }, 2.7);
+    // Wie 11eleven: die ganze Collage samt Text zoomt gemeinsam, bis das Mittelbild den Schirm füllt
+    gsap.timeline({ scrollTrigger: { trigger: reserve, start: "top 85%", end: small ? "top -90%" : "top -130%", scrub: small ? 0.4 : 0.9, invalidateOnRefresh: true } })
+      .fromTo("[data-collage]", { scale: 0.4 }, { scale: 1, ease: "power1.inOut", duration: 1 }, 0)
+      .fromTo(".reserve__text", { autoAlpha: 0.3 }, { autoAlpha: 1, ease: "none", duration: 0.35 }, 0.55);
     // Danach steht das Bild, und der Lila-Footer schiebt sich darüber (CSS: negativer Abstand)
   }
 

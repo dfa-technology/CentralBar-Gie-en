@@ -6,7 +6,10 @@
   <title>Central Bar Gießen – Cocktailbar am Löbers Hof seit 1991</title>
   <meta name="description" content="Cocktails, Champagner und Gin unter Kristall-Lüstern: die Central Bar am Löbers Hof in Gießen. Seit 1991, täglich ab 16 Uhr geöffnet.">
   <link rel="canonical" href="https://www.centralbargiessen.de/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0c080b">
+  <meta name="geo.region" content="DE-HE">
+  <meta name="geo.placename" content="Gießen">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -15,12 +18,24 @@
   <meta property="og:description" content="Cocktails, Champagner und Gin unter Kristall-Lüstern. Löbers Hof 10, Gießen.">
   <meta property="og:url" content="https://www.centralbargiessen.de/">
   <meta property="og:image" content="https://www.centralbargiessen.de/media/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lounge der Central Bar Gießen mit Chesterfield-Sofas und grünen Bankerlampen">
+  <meta property="og:site_name" content="Central Bar Gießen">
+  <meta name="twitter:card" content="summary_large_image">
   <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion-ok')</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BarOrPub",
+    "@id": "https://www.centralbargiessen.de/#bar",
     "name": "Central Bar Gießen",
+    "alternateName": "CentralBar",
+    "legalName": "CentralBar GmbH",
+    "description": "Cocktailbar am Löbers Hof in Gießen seit 1991: Cocktails, Champagner und Gin unter Kristall-Lüstern, im Sommer mit Tischen auf dem Platz.",
+    "email": "info@centralbargiessen.de",
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=Central+Bar+L%C3%B6bers+Hof+10+35390+Gie%C3%9Fen",
+    "acceptsReservations": "True",
     "image": "https://www.centralbargiessen.de/media/img/og-image.jpg",
     "logo": "https://www.centralbargiessen.de/media/img/logo.webp",
     "url": "https://www.centralbargiessen.de/",
@@ -29,7 +44,7 @@
     "foundingDate": "1991",
     "servesCuisine": "Cocktails, Drinks",
     "menu": "https://www.centralbargiessen.de/#karte",
-    "address": { "@type": "PostalAddress", "streetAddress": "Löbers Hof 10", "postalCode": "35390", "addressLocality": "Gießen", "addressCountry": "DE" },
+    "address": { "@type": "PostalAddress", "streetAddress": "Löbers Hof 10", "postalCode": "35390", "addressLocality": "Gießen", "addressRegion": "Hessen", "addressCountry": "DE" },
     "openingHoursSpecification": [
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday","Monday","Tuesday","Wednesday","Thursday"], "opens": "16:00", "closes": "01:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "16:00", "closes": "02:00" }
@@ -50,15 +65,15 @@
       <h1 class="wordmark" data-fit><span>Central</span><span>Bar</span></h1>
       <p class="spread" data-hero-fade><span>Seit 1991</span><span>Cocktails</span><span class="hide-s">Champagner</span><span class="hide-s">Gin</span><span>Gießen</span></p>
     </div>
-    <div class="strip" aria-hidden="true">
+    <div class="strip">
       <div class="strip__side strip__side--l">
-        <img src="/media/tiles/t1.webp" alt="" width="600" height="840">
-        <img src="/media/tiles/t2.webp" alt="" width="600" height="840">
+        <img src="/media/tiles/drink-tiki.webp" fetchpriority="high" alt="Tiki-Cocktail mit Ananas in der Central Bar Gießen" width="600" height="840">
+        <img src="/media/tiles/drink-martini.webp" fetchpriority="high" alt="Martini mit Limette in der Central Bar Gießen" width="600" height="840">
       </div>
-      <div class="strip__center"><img src="/media/img/logo.webp" alt="" width="640" height="640"></div>
+      <div class="strip__center"><img src="/media/img/logo.webp" alt="Logo der Central Bar Gießen, established 1991" width="640" height="640"></div>
       <div class="strip__side strip__side--r">
-        <img src="/media/tiles/t3.webp" alt="" width="600" height="840">
-        <img src="/media/tiles/t4.webp" alt="" width="600" height="840">
+        <img src="/media/tiles/drink-coupe.webp" alt="Rosa Cocktail in der Coupe mit Blüten in der Central Bar Gießen" width="600" height="840">
+        <img src="/media/tiles/drink-gruen.webp" alt="Grüner Cocktail im Tumbler in der Central Bar Gießen" width="600" height="840">
       </div>
     </div>
     <nav class="btnbar hero__bar" aria-label="Schnellzugriff" data-hero-fade>
@@ -87,7 +102,6 @@
         <p class="story__line">Um Mitternacht will hier niemand nach Hause.</p>
       </div>
       <span class="story__label">Seit 1991</span>
-      <a class="story__skip" href="#philosophie">Geschichte überspringen</a>
       <div class="story__progress" aria-hidden="true"><span></span></div>
     </div>
   </section>
@@ -95,7 +109,7 @@
   <!-- 3 · Philosophie: Text von der bisherigen Website (Betreiber) -->
   <section class="philo" id="philosophie" aria-labelledby="philo-h">
     <p class="philo__kicker" data-fade>Unsere Philosophie</p>
-    <h2 id="philo-h" class="display philo__title" data-fade>Eleganz und Perfektion</h2>
+    <h2 id="philo-h" class="display philo__title" data-mask><span>Eleganz und Perfektion</span></h2>
     <div class="philo__body">
       <p class="philo__lead" data-fade>Mit der CentralBar haben wir einen Ort geschaffen, in dem man der Schnelllebigkeit des Alltags entfliehen kann.</p>
       <p data-fade>Unsere Räumlichkeiten ermöglichen es, einen Augenblick aus den Gewohnheiten herauszutreten und hineinzugehen in ein anderes Zeitalter. Wir vereinen sowohl die mediterranen Züge des Orients, als auch den zeitlosen Stil der viktorianischen Epoche.</p>
@@ -108,7 +122,7 @@
     <aside class="trade" aria-labelledby="trade-h" data-fade>
       <h3 id="trade-h">Für Geschäftskunden</h3>
       <p>Eine Möglichkeit für Geschäftskunden: Über unser Netzwerk können Sie Commodities erwerben. Besuchen Sie dazu gerne die Webseite von CentralTrade.</p>
-      <a class="trade__link" href="https://www.central-trade.eu/" target="_blank" rel="noopener">Zu CentralTrade <span aria-hidden="true">↗</span></a>
+      <a class="trade__link" href="https://www.central-trade.eu/" target="_blank" rel="noopener">Zu CentralTrade <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
     </aside>
   </section>
 
@@ -137,7 +151,7 @@
   <!-- 5 · Karte (11eleven): zentrierte Liste -->
   <section class="menu-sec" id="karte" aria-labelledby="karte-h">
     <div class="menu-sec__list">
-      <h2 id="karte-h" class="display">Die Karte</h2>
+      <h2 id="karte-h" class="display" data-mask><span>Die Karte</span></h2>
       <div class="mcat" data-fade>
         <h3>Cocktails</h3>
         <dl>
@@ -174,10 +188,10 @@
 
   <!-- 6 · Fakten (Hookah Place „Advantages“): kleine Zeile + riesige Zeile -->
   <section class="facts" aria-label="Gut zu wissen">
-    <div class="fact" data-fact><p class="fact__small">Jeden Abend</p><p class="fact__big">Ab 16 Uhr</p></div>
-    <div class="fact" data-fact><p class="fact__small">Freitag und Samstag</p><p class="fact__big">Bis 2 Uhr nachts</p></div>
-    <div class="fact" data-fact><p class="fact__small">Im Sommer</p><p class="fact__big">Tische auf dem Platz</p></div>
-    <div class="fact" data-fact><p class="fact__small">297 Google-Bewertungen</p><p class="fact__big">4,6 Sterne</p></div>
+    <div class="fact" data-fact><p class="fact__small">Jeden Abend</p><p class="fact__big" data-mask><span>Ab 16 Uhr</span></p></div>
+    <div class="fact" data-fact><p class="fact__small">Freitag und Samstag</p><p class="fact__big" data-mask><span>Bis 2 Uhr nachts</span></p></div>
+    <div class="fact" data-fact><p class="fact__small">Im Sommer</p><p class="fact__big" data-mask><span>Tische auf dem Platz</span></p></div>
+    <div class="fact" data-fact><p class="fact__small">297 Google-Bewertungen</p><p class="fact__big" data-mask><span>4,6 Sterne</span></p></div>
   </section>
 
   <!-- 7 · Reservierung (11eleven): Fotos fliegen zu einer Collage zusammen, die Collage zoomt,
@@ -187,29 +201,22 @@
       <div class="collage" data-collage>
         <div class="collage__center">
           <video data-v="salon" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <div class="reserve__text">
+            <h2 id="res-h" class="display">Tisch anfragen</h2>
+            <p>Tische reservieren Sie am besten telefonisch. Für Gruppen und besondere Anlässe sind wir gern für Sie da.</p>
+            <p class="reserve__hours" data-open-status>Täglich ab 16 Uhr geöffnet</p>
+            <nav class="btnbar" aria-label="Reservierung">
+              <a href="tel:+496419845337">0641 9845337</a>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Central+Bar+L%C3%B6bers+Hof+10+35390+Gie%C3%9Fen" target="_blank" rel="noopener">Route planen</a>
+            </nav>
+          </div>
         </div>
-        <img class="cp cp--1" src="/media/img/leuchter-800.webp" srcset="/media/img/leuchter-800.webp 800w, /media/img/leuchter-1600.webp 1600w" sizes="(max-width: 760px) 30vw, 16vw" alt="" width="800" height="1000" loading="lazy">
-        <img class="cp cp--2" src="/media/img/martini-800.webp" srcset="/media/img/martini-800.webp 800w, /media/img/martini-1600.webp 1600w" sizes="(max-width: 760px) 30vw, 16vw" alt="" width="800" height="1000" loading="lazy">
-        <img class="cp cp--3" src="/media/img/kronleuchter-800.webp" srcset="/media/img/kronleuchter-800.webp 800w, /media/img/kronleuchter-1600.webp 1600w" sizes="(max-width: 760px) 30vw, 16vw" alt="" width="800" height="1000" loading="lazy">
-        <img class="cp cp--4" src="/media/img/tiki-800.webp" srcset="/media/img/tiki-800.webp 800w, /media/img/tiki-1600.webp 1600w" sizes="(max-width: 760px) 30vw, 16vw" alt="" width="800" height="1000" loading="lazy">
-        <img class="cp cp--5" src="/media/img/flaschen-800.webp" srcset="/media/img/flaschen-800.webp 800w, /media/img/flaschen-1600.webp 1600w" sizes="(max-width: 760px) 30vw, 16vw" alt="" width="800" height="1000" loading="lazy">
-        <img class="cp cp--6" src="/media/img/blau-800.webp" srcset="/media/img/blau-800.webp 800w, /media/img/blau-1600.webp 1600w" sizes="(max-width: 760px) 30vw, 16vw" alt="" width="800" height="1000" loading="lazy">
-        <img class="cp cp--7" src="/media/img/regalseite-800.webp" srcset="/media/img/regalseite-800.webp 800w, /media/img/regalseite-1600.webp 1600w" sizes="(max-width: 760px) 30vw, 16vw" alt="" width="800" height="1000" loading="lazy">
-        <img class="cp cp--8" src="/media/img/lampen-800.webp" srcset="/media/img/lampen-800.webp 800w, /media/img/lampen-1600.webp 1600w" sizes="(max-width: 760px) 30vw, 16vw" alt="" width="800" height="1000" loading="lazy">
-        <img class="cp cp--9" src="/media/img/coupe-800.webp" srcset="/media/img/coupe-800.webp 800w, /media/img/coupe-1600.webp 1600w" sizes="(max-width: 760px) 30vw, 16vw" alt="" width="800" height="1000" loading="lazy">
-        <img class="cp cp--10" src="/media/img/lounge-800.webp" srcset="/media/img/lounge-800.webp 800w, /media/img/lounge-1600.webp 1600w" sizes="(max-width: 760px) 30vw, 16vw" alt="" width="800" height="1000" loading="lazy">
-        <img class="cp cp--11" src="/media/img/gruen-800.webp" srcset="/media/img/gruen-800.webp 800w, /media/img/gruen-1600.webp 1600w" sizes="(max-width: 760px) 30vw, 16vw" alt="" width="800" height="1000" loading="lazy">
-        <img class="cp cp--12" src="/media/img/blumen-800.webp" srcset="/media/img/blumen-800.webp 800w, /media/img/blumen-1600.webp 1600w" sizes="(max-width: 760px) 30vw, 16vw" alt="" width="800" height="1000" loading="lazy">
-        <img class="cp cp--13" src="/media/img/tresen-800.webp" srcset="/media/img/tresen-800.webp 800w, /media/img/tresen-1600.webp 1600w" sizes="(max-width: 760px) 30vw, 16vw" alt="" width="800" height="1000" loading="lazy">
-      </div>
-      <div class="reserve__text">
-        <h2 id="res-h" class="display">Tisch anfragen</h2>
-        <p>Tische reservieren Sie am besten telefonisch. Für Gruppen und besondere Anlässe sind wir gern für Sie da.</p>
-        <p class="reserve__hours" data-open-status>Täglich ab 16 Uhr geöffnet</p>
-        <nav class="btnbar" aria-label="Reservierung">
-          <a href="tel:+496419845337">0641 9845337</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Central+Bar+L%C3%B6bers+Hof+10+35390+Gie%C3%9Fen" target="_blank" rel="noopener">Route planen</a>
-        </nav>
+        <img class="cp cp--a" src="/media/img/c-blau-900.webp" srcset="/media/img/c-blau-900.webp 900w, /media/img/c-blau-1800.webp 1800w" sizes="(max-width: 760px) 24vw, 18vw" alt="Blauer Cocktail mit Blüten – Central Bar Gießen" width="900" height="675" loading="lazy" decoding="async">
+        <img class="cp cp--b" src="/media/img/c-leuchter-900.webp" srcset="/media/img/c-leuchter-900.webp 900w, /media/img/c-leuchter-1800.webp 1800w" sizes="(max-width: 760px) 32vw, 24vw" alt="Kristall-Lüster unter der Decke – Central Bar Gießen" width="900" height="600" loading="lazy" decoding="async">
+        <img class="cp cp--c" src="/media/img/c-martini-900.webp" srcset="/media/img/c-martini-900.webp 900w, /media/img/c-martini-1800.webp 1800w" sizes="(max-width: 760px) 20vw, 13vw" alt="Martini an der Bar – Central Bar Gießen" width="900" height="750" loading="lazy" decoding="async">
+        <img class="cp cp--d" src="/media/img/c-blumen-900.webp" srcset="/media/img/c-blumen-900.webp 900w, /media/img/c-blumen-1800.webp 1800w" sizes="(max-width: 760px) 24vw, 20vw" alt="Blumen und grüne Bankerlampen an der Bar – Central Bar Gießen" width="900" height="506" loading="lazy" decoding="async">
+        <img class="cp cp--e" src="/media/img/c-tresen-900.webp" srcset="/media/img/c-tresen-900.webp 900w, /media/img/c-tresen-1800.webp 1800w" sizes="(max-width: 760px) 40vw, 36vw" alt="Tresen mit beleuchtetem Flaschenregal – Central Bar Gießen" width="900" height="321" loading="lazy" decoding="async">
+        <img class="cp cp--f" src="/media/img/c-coupe-900.webp" srcset="/media/img/c-coupe-900.webp 900w, /media/img/c-coupe-1800.webp 1800w" sizes="(max-width: 760px) 28vw, 21vw" alt="Rosa Cocktail in der Coupe – Central Bar Gießen" width="900" height="562" loading="lazy" decoding="async">
       </div>
     </div>
   </section>

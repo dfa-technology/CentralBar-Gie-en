@@ -176,30 +176,24 @@ def save(im, path, w, q=80):
     cv2.imwrite(str(path), r, [cv2.IMWRITE_WEBP_QUALITY, q] if str(path).endswith("webp") else [cv2.IMWRITE_JPEG_QUALITY, 84])
 
 
-# Alle Fotos für die Collage (Hochformat 4:5); x0 = linker Rand, Lounge ohne das Comic-Bild an der Wand
-COLLAGE = [("blau.jpg", "blau", 0), ("regalseite.jpg", "regalseite", 0), ("lounge.jpg", "lounge", .36),
-           ("blumen.jpg", "blumen", 0), ("tiki.jpg", "tiki", 0), ("martini.jpg", "martini", 0),
-           ("coupe.jpg", "coupe", 0), ("gruen.jpg", "gruen", 0), ("leuchter.jpg", "leuchter", 0),
-           ("5.webp", "kronleuchter", 0), ("flaschen.jpg", "flaschen", 0), ("lampen.jpg", "lampen", 0),
-           ("theke.jpg", "tresen", 0)]
+# Collage wie bei 11eleven: 6 Fotos um das Salon-Video, jeweils im Seitenverhältnis ihres Platzes
+# (datei, name, breite/höhe, fokus x, fokus y)
+COLLAGE = [("blau.jpg", "blau", 4 / 3, .5, .62), ("leuchter.jpg", "leuchter", 3 / 2, .5, .40),
+           ("martini.jpg", "martini", 6 / 5, .5, .58), ("blumen.jpg", "blumen", 16 / 9, .45, .42),
+           ("theke.jpg", "tresen", 2.8, .5, .40), ("coupe.jpg", "coupe", 8 / 5, .5, .58)]
+TILES = [("tiki.jpg", "tiki", .5, .55), ("martini.jpg", "martini", .5, .62),
+         ("coupe.jpg", "coupe", .5, .55), ("gruen.jpg", "gruen", .5, .62)]
 
 
 def images():
     # Kacheln für den Hero-Streifen, 600x840 (2x)
-    for i, (f, cx, cy, z) in enumerate([("tiki.jpg", .5, .55, 1.0), ("martini.jpg", .5, .62, 1.0),
-                                         ("coupe.jpg", .5, .55, 1.0), ("gruen.jpg", .5, .62, 1.0)]):
-        cv2.imwrite(str(TIL / f"t{i + 1}.webp"), render(source(f), 600, 840, z, cx, cy), [cv2.IMWRITE_WEBP_QUALITY, 80])
-    # Collage-Bilder (Hochformat 4:5), Lounge ohne den linken Teil (Comic-Bild an der Wand)
-    for f, out, x0 in COLLAGE:
+    # neue Dateinamen, damit Handys keine alten Kacheln aus dem Cache zeigen
+    for f, out, cx, cy in TILES:
+        cv2.imwrite(str(TIL / f"drink-{out}.webp"), render(source(f), 600, 840, 1.0, cx, cy), [cv2.IMWRITE_WEBP_QUALITY, 82])
+    for f, out, ar, cx, cy in COLLAGE:
         im = source(f)
-        im = im[:, int(im.shape[1] * x0):]
-        h, w = im.shape[:2]
-        if w / h > .8:  # auf 4:5 zuschneiden
-            nw = int(h * .8); im = im[:, (w - nw) // 2:(w - nw) // 2 + nw]
-        else:
-            nh = int(w / .8); im = im[(h - nh) // 2:(h - nh) // 2 + nh]
-        for wd in (800, 1600):
-            save(im, IMG / f"{out}-{wd}.webp", wd)
+        for wd in (900, 1800):
+            cv2.imwrite(str(IMG / f"c-{out}-{wd}.webp"), render(im, wd, round(wd / ar), 1.0, cx, cy), [cv2.IMWRITE_WEBP_QUALITY, 80])
     # Footer-Banner: Theke mit Hockern als breites Band
     th = source("theke.jpg")
     h, w = th.shape[:2]

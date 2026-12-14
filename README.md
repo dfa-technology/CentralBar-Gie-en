@@ -11,12 +11,12 @@ Erstellt von DFA Technology.
    - eine verteilte Wortzeile darunter
    - der Bilderstreifen mit Logo (4 Drink-Fotos; auf dem Handy als 2×2-Raster)
    - eine Zwei-Zellen-Leiste „Die Karte | Tisch anfragen“
-3. **Geschichte** (`#geschichte`): vier Vollbild-Szenen, die beim Scrollen ineinander blenden.
+3. **Geschichte** (`#geschichte`): vier Vollbild-Szenen, die beim Scrollen weich ineinander blenden. Die Schrift ist kräftig und hat einen Schatten, es gibt keinen Überspringen-Link.
 4. **Philosophie** (`#philosophie`): der echte Text der alten Seite, das Oscar-Wilde-Zitat und der Hinweis für Geschäftskunden mit Link zu CentralTrade (https://www.central-trade.eu/).
 5. **Angebot** (`#angebot`): riesige gestapelte Wörter mit Parallax, eine Lila-Karte „Die Karte“, die mitwandert, und ein gezeichneter Kringel, der den Text nicht mehr schneidet.
 6. **Karte** (`#karte`): Liste, ohne Fotos.
 7. **Fakten**: eine kleine und eine riesige Zeile, nur mit echten Daten, ohne Fotos.
-8. **Collage-Zoom / Reservierung** (`#reservieren`): ein Salon-Video in der Mitte, alle 13 Fotos fliegen herein, die Collage zoomt auf Vollbild, dann erscheint „Tisch anfragen“. Der Footer schiebt sich darüber.
+8. **Collage-Zoom / Reservierung** (`#reservieren`): wie in der 11eleven-Aufnahme. Das Salon-Video sitzt in der Mitte, 6 Fotos liegen darum (blau, leuchter, martini, blumen, tresen, coupe). Die ganze Collage zoomt samt Text „Tisch anfragen“ von 40 % auf Vollbild. Danach schiebt sich der Footer darüber.
 9. **Footer** (`#kontakt`), in Lila:
    - Theken-Banner mit Logo
    - Schriftzug
@@ -24,13 +24,13 @@ Erstellt von DFA Technology.
    - DFA-Signatur
 10. **Handy-Leiste**: unten fest „Anrufen | Karte | Route“. Sie erscheint nach dem Hero und verschwindet am Footer und bei offenem Menü.
 
-**Fotos (außer in der Collage kommt jedes nur einmal vor):**
+**Fotos:**
 
 | Stelle | Fotos |
 |---|---|
-| Hero-Kacheln | tiki, martini, coupe, gruen |
+| Hero-Kacheln (`media/tiles/drink-*.webp`) | tiki, martini, coupe, gruen |
 | Geschichte | leuchter, kronleuchter (5.webp), flaschen, lampen |
-| Collage | Mitte: salon-Video (3.webp); außen alle 13 Fotos (auf Wunsch des Kunden als Galerie, hier also bewusst auch die Fotos von oben) |
+| Collage | Mitte: salon-Video (3.webp); außen blau, leuchter, martini, blumen, tresen (Theke), coupe |
 | Footer-Banner | theke |
 | OG-Bild | lounge |
 
@@ -51,8 +51,8 @@ Farben: Lila `#5B2350`, Hover `#7D3270`, Footer bis `#3A1534`, Schrift Blush `#F
      | `hd` | 1920×1080 | 60 fps | Desktop |
      | `m` | 720×1280 | 60 fps | Handy, hochkant |
 
-     Dazu kommen Collage-Bilder in 800 und 1600 px, das Theken-Banner in 1600 und 3200 px, Kacheln, Logo und das OG-Bild. Einzelne Clips: `python3 tools/make_media.py m hd leuchter`.
-  3. Das JS wählt die Stufe pro Gerät. Videos laden erst, wenn sie sichtbar werden.
+     Dazu kommen Collage-Bilder (`c-*`) in 900 und 1800 px im Seitenverhältnis ihres Platzes, das Theken-Banner in 1600 und 3200 px, Kacheln, Logo und das OG-Bild. Einzelne Clips: `python3 tools/make_media.py m hd leuchter`.
+  3. Das JS wählt die Stufe pro Gerät. Videos laden erst, wenn sie sichtbar werden. Nach neuem Rendern `MV` in `src/main.js` hochzählen, damit Browser keine alten Videos aus dem Cache zeigen.
 - Keine Tracking-Cookies, keine eingebetteten Karten (Maps nur als Link).
 
 ## Befehle
@@ -67,9 +67,9 @@ python3 tools/make_media.py img m hd 4k
 node tools/qa_check.mjs http://localhost:4173/
 ```
 
-## Offen (vom Kunden zu liefern, auf der Seite als [FEHLT: …] markiert)
+## Offen
 
-- Preise, Hauscocktails, Happy-Hour-Zeiten
-- Impressum: Firma/Rechtsform, Inhaber, E-Mail, ggf. USt-IdNr.
-- Datenschutz: Hoster
+- Preise, Hauscocktails, Happy-Hour-Zeiten (auf der Seite als [FEHLT: …] markiert)
+- Impressum: Geschäftsführer der CentralBar GmbH fehlt noch (Pflichtangabe)
+- Datenschutz: Text des Kunden von der alten Seite. Die Abschnitte zu Google Web Fonts, Snowplow und Werbung passen nicht zur neuen Seite (Schriften lokal, kein Tracking) und sollten angepasst werden.
 - Story-Texte sind ein DFA-Entwurf – mit den Betreibern abstimmen
