@@ -53,7 +53,7 @@ const tier = small ? "m"
   : "hd";
 const posterTier = small ? "m" : "hd";
 let videosPaused = reduce || sessionStorage.getItem("cb-videos") === "off";
-const MV = "6"; // Medien-Version: neue Videos umgehen alte Browser-Caches
+const MV = "7"; // Medien-Version: neue Videos umgehen alte Browser-Caches
 const vids = $$("video[data-v]");
 vids.forEach((v) => { v.muted = true; v.poster = `/media/video/${v.dataset.v}-${posterTier}.webp?v=${MV}`; });
 function ensureSrc(v) { if (!v.getAttribute("src")) { v.src = `/media/video/${v.dataset.v}-${tier}.mp4?v=${MV}`; v.load(); } }
@@ -62,7 +62,7 @@ function tryPlay(v) { if (videosPaused) return; ensureSrc(v); v.play().catch(() 
 const io = new IntersectionObserver((entries) => entries.forEach((en) => {
   en.target._visible = en.isIntersecting;
   en.isIntersecting ? tryPlay(en.target) : en.target.pause();
-}), { rootMargin: "120px" });
+}), { rootMargin: "600px 0px" }); // früh laden, damit der Film schon läuft, wenn er ins Bild kommt
 vids.filter((v) => !v.hasAttribute("data-story-video")).forEach((v) => io.observe(v));
 
 const toggle = $("[data-vtoggle]");
@@ -170,40 +170,18 @@ if (!reduce) {
       .to(".hero__top", { yPercent: -40, ease: "none" }, 0);
   }
 
-  /* Geschichte: feste Bühne, Szenen blenden beim Scrollen ineinander */
+  /* Geschichte (11eleven): der Film läuft einfach durch, beim Scrollen wechselt nur der Satz */
   const story = $("[data-story]");
   if (story) {
-    const scenes = $$(".story__scene", story);
-    const sv = scenes.map((s) => s.querySelector("video"));
-    let active = -1;
-    const setActive = (i) => {
-      if (i === active) return;
-      active = i;
-      sv.forEach((v, k) => {
-        v._active = k === i;
-        if (k === i) tryPlay(v);
-        else if (k === i + 1 || k === i - 1) { ensureSrc(v); v.pause(); } // Nachbarn vorladen
-        else v.pause();
-      });
-    };
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: story, start: "top top", end: "bottom bottom", scrub: small ? 0.35 : 0.8,
-        onUpdate: (st) => setActive(Math.min(scenes.length - 1, Math.round(st.progress * (scenes.length - 1)))),
-        onToggle: (st) => { if (!st.isActive) sv.forEach((v) => v.pause()); else if (sv[active]) tryPlay(sv[active]); },
-      },
+    const lines = $$(".story__line", story);
+    const tl = gsap.timeline({ scrollTrigger: { trigger: story, start: "top top", end: "bottom bottom", scrub: small ? 0.4 : 0.8 } });
+    lines.forEach((line, i) => {
+      // Satz steigt weich auf und blendet ein, steht, steigt weiter und blendet aus – der nächste überlappt leicht
+      tl.fromTo(line, { y: i === 0 ? 0 : 46, autoAlpha: i === 0 ? 1 : 0 }, { y: 0, autoAlpha: 1, duration: 0.42, ease: "power2.out" }, i === 0 ? 0 : i - 0.32);
+      if (i < lines.length - 1) tl.to(line, { y: -46, autoAlpha: 0, duration: 0.42, ease: "power2.in" }, i + 0.5);
+      else tl.to({}, { duration: 0.4 }, i + 0.5); // letzter Satz bleibt kurz stehen
     });
-    scenes.forEach((s, i) => {
-      const line = s.querySelector(".story__line");
-      if (i > 0) tl.fromTo(s, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "none" }, i - 0.5);
-      // Satz gleitet weich herein, steht ruhig, gleitet weich hinaus
-      tl.fromTo(line, { y: i === 0 ? 0 : 60, autoAlpha: i === 0 ? 1 : 0 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: "power2.out" }, i - 0.45);
-      if (i < scenes.length - 1) tl.to(line, { y: -60, autoAlpha: 0, duration: 0.4, ease: "power2.in" }, i + 0.15);
-      // Leichter Zoom nur am Desktop – auf dem Handy kostet das Skalieren von Video zu viel
-      if (!small) tl.fromTo(s.querySelector("video"), { scale: 1.06 }, { scale: 1, duration: 1.5, ease: "none" }, i - 0.5);
-    });
-    tl.fromTo(".story__progress span", { scaleX: 0 }, { scaleX: 1, ease: "none", duration: tl.duration() }, 0);
-    setActive(0);
+    tl.fromTo(".story__progress span", { scaleY: 0 }, { scaleY: 1, ease: "none", duration: tl.duration() }, 0);
   }
 
   /* Wort-Stapel: Wörter ziehen unterschiedlich schnell seitwärts (Hookah Place) */
@@ -252,4 +230,61 @@ if (!reduce) {
     scrollTrigger: { trigger: fm, start: "top 92%", once: true } });
 
   document.fonts.ready.then(() => ScrollTrigger.refresh());
+}
+
+/* ---------- Reservierungsanfrage ---------- */
+const form = $("[data-form]");
+if (form) {
+  const pad = (n) => String(n).padStart(2, "0");
+  const d = new Date();
+  const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const dateEl = $("[data-date]", form);
+  dateEl.min = today;
+  // Uhrzeiten in den Öffnungszeiten (16:00 bis 0:30, letzte Anfrage eine halbe Stunde vor Schluss)
+  const timeEl = $("[data-time]", form);
+  for (let m = 16 * 60; m <= 24 * 60 + 30; m += 30) {
+    const t = `${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`;
+    timeEl.add(new Option(`${t} Uhr`, t));
+  }
+  const persEl = $("[data-persons]", form);
+  for (let p = 1; p <= 12; p++) persEl.add(new Option(p === 1 ? "1 Person" : `${p} Personen`, String(p)));
+  persEl.add(new Option("Mehr als 12 Personen", "13+"));
+  $("[data-t]", form).value = String(Date.now());
+  const status = $("[data-status]", form);
+  const btn = $(".form__send", form);
+  const say = (msg, ok) => { status.innerHTML = msg; status.className = `form__status ${ok ? "is-ok" : "is-err"}`; };
+  form.addEventListener("input", (e) => e.target.removeAttribute("aria-invalid"));
+  // Rückkehr nach dem Absenden ohne JavaScript
+  const back = new URLSearchParams(location.search).get("anfrage");
+  if (back === "ok") say("Danke! Ihre Anfrage ist bei uns angekommen. Wir melden uns so bald wie möglich.", true);
+  else if (back === "fehler") say('Das hat leider nicht geklappt. Bitte rufen Sie uns an: <a href="tel:+496419845337">0641 9845337</a>.', false);
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const bad = $$("[required]", form).filter((el) => (el.type === "checkbox" ? !el.checked : !el.value.trim()) || (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())));
+    $$("[aria-invalid]", form).forEach((el) => el.removeAttribute("aria-invalid"));
+    if (bad.length) {
+      bad.forEach((el) => el.setAttribute("aria-invalid", "true"));
+      bad[0].focus();
+      say("Bitte füllen Sie die markierten Felder aus.", false);
+      return;
+    }
+    btn.disabled = true;
+    say("Wird gesendet …", true);
+    const data = new FormData(form);
+    try {
+      const res = await fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || !out.ok) throw new Error(out.error || "send");
+      form.reset();
+      $("[data-t]", form).value = String(Date.now());
+      say("Danke! Ihre Anfrage ist bei uns angekommen. Wir melden uns so bald wie möglich.", true);
+    } catch (err) {
+      // Rückfall: E-Mail-Programm mit allen Angaben öffnen
+      const body = ["name", "email", "telefon", "datum", "uhrzeit", "personen", "nachricht"].map((k) => `${k}: ${data.get(k) || ""}`).join("\n");
+      const href = `mailto:info@centralbargiessen.de?subject=${encodeURIComponent("Reservierungsanfrage")}&body=${encodeURIComponent(body)}`;
+      say(`Das hat leider nicht geklappt. <a href="${href}">Anfrage per E-Mail senden</a> oder anrufen: <a href="tel:+496419845337">0641 9845337</a>.`, false);
+    } finally {
+      btn.disabled = false;
+    }
+  });
 }

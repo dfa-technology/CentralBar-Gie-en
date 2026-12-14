@@ -154,21 +154,22 @@ def save_poster(fr, name, tier):
 
 
 # ---------- Drehbuch ----------
-# Jedes Foto kommt auf der Seite genau einmal vor (Liste in README.md).
-CLIPS = {  # name: (Desktop-Shot, Handy-Shot)
-    "leuchter":     (Shot("leuchter.jpg", 4, 1.00, 1.12, (.50, .47), (.50, .40)), Shot("leuchter.jpg", 4, 1.02, 1.12, (.50, .50), (.50, .42))),
-    "kronleuchter": (Shot("5.webp", 4, 1.03, 1.20, (.50, .45), (.50, .25)), Shot("5.webp", 4, 1.02, 1.12, (.50, .45), (.50, .30))),
-    "flaschen":     (Shot("flaschen.jpg", 4, 1.05, 1.16, (.25, .55), (.55, .50)), Shot("flaschen.jpg", 4, 1.02, 1.10, (.18, .55), (.34, .50))),
-    "lampen":       (Shot("lampen.jpg", 4, 1.03, 1.14, (.40, .50), (.55, .45)), Shot("lampen.jpg", 4, 1.02, 1.10, (.30, .50), (.42, .45))),
-    "salon":        (Shot("3.webp", 4, 1.02, 1.12, (.50, .55), (.55, .40)), Shot("3.webp", 4, 1.02, 1.12, (.50, .55), (.55, .40))),
+# Geschichte (wie 11eleven): EIN Film läuft durch, beim Scrollen wechselt nur der Text.
+# Gin-Regal -> Lüster-Raum, weiche Überblendung, das Ende blendet nahtlos in den Anfang.
+FADE = 1.6
+FILMS = {  # name: (Desktop-Shots, Handy-Shots)
+    "story": (
+        [Shot("gin.png", 9, 1.04, 1.16, (.30, .52), (.52, .50)), Shot("5.webp", 9, 1.02, 1.14, (.50, .62), (.50, .40))],
+        [Shot("gin.png", 9, 1.02, 1.12, (.22, .52), (.40, .50)), Shot("5.webp", 9, 1.02, 1.12, (.50, .60), (.52, .42))],
+    ),
 }
 
 
 def videos(tier, only=None):
-    for name, (desk, mob) in CLIPS.items():
+    for name, (desk, mob) in FILMS.items():
         if only and name not in only:
             continue
-        write_clip(name, mob if tier == "m" else desk, tier)
+        write_montage(name, mob if tier == "m" else desk, FADE, tier)
 
 
 def save(im, path, w, q=80):
@@ -178,9 +179,10 @@ def save(im, path, w, q=80):
 
 # Collage wie bei 11eleven: 6 Fotos um das Salon-Video, jeweils im Seitenverhältnis ihres Platzes
 # (datei, name, breite/höhe, fokus x, fokus y)
+# Jedes Foto nur einmal auf der Seite: keine Drinks aus dem Hero, nicht die Theke aus dem Footer.
 COLLAGE = [("blau.jpg", "blau", 4 / 3, .5, .62), ("leuchter.jpg", "leuchter", 3 / 2, .5, .40),
-           ("martini.jpg", "martini", 6 / 5, .5, .58), ("blumen.jpg", "blumen", 16 / 9, .45, .42),
-           ("theke.jpg", "tresen", 2.8, .5, .40), ("coupe.jpg", "coupe", 8 / 5, .5, .58)]
+           ("flaschen.jpg", "flaschen", 6 / 5, .40, .55), ("blumen.jpg", "blumen", 16 / 9, .45, .42),
+           ("lounge.jpg", "lounge", 2.8, .68, .62), ("regalseite.jpg", "regalseite", 8 / 5, .5, .45)]
 TILES = [("tiki.jpg", "tiki", .5, .55), ("martini.jpg", "martini", .5, .62),
          ("coupe.jpg", "coupe", .5, .55), ("gruen.jpg", "gruen", .5, .62)]
 
@@ -194,6 +196,10 @@ def images():
         im = source(f)
         for wd in (900, 1800):
             cv2.imwrite(str(IMG / f"c-{out}-{wd}.webp"), render(im, wd, round(wd / ar), 1.0, cx, cy), [cv2.IMWRITE_WEBP_QUALITY, 80])
+    # Mitte der Reservierung: Standbild (Leselampen, ohne Comic-Bild) in 4K, HD und Handy-Hochformat
+    ll = source("leselampen.png")
+    for wd, ht, name in [(3840, 2160, "leselampen-3840"), (1920, 1080, "leselampen-1920"), (1080, 1920, "leselampen-m-1080")]:
+        cv2.imwrite(str(IMG / f"{name}.webp"), render(ll, wd, ht, 1.0, .42 if ht > wd else .5, .55), [cv2.IMWRITE_WEBP_QUALITY, 84])
     # Footer-Banner: Theke mit Hockern als breites Band
     th = source("theke.jpg")
     h, w = th.shape[:2]
@@ -216,6 +222,6 @@ def images():
 
 if __name__ == "__main__":
     args = sys.argv[1:] or ["img", "m", "hd", "4k"]
-    only = [a for a in args if a in CLIPS] or None  # z. B. "m hd leuchter" rendert nur diesen Clip
-    for j in [a for a in args if a not in CLIPS]:
+    only = [a for a in args if a in FILMS] or None  # z. B. "m hd leuchter" rendert nur diesen Clip
+    for j in [a for a in args if a not in FILMS]:
         images() if j == "img" else videos(j, only)

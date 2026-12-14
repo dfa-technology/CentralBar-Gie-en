@@ -35,7 +35,7 @@
     "description": "Cocktailbar am Löbers Hof in Gießen seit 1991: Cocktails, Champagner und Gin unter Kristall-Lüstern, im Sommer mit Tischen auf dem Platz.",
     "email": "info@centralbargiessen.de",
     "hasMap": "https://www.google.com/maps/search/?api=1&query=Central+Bar+L%C3%B6bers+Hof+10+35390+Gie%C3%9Fen",
-    "acceptsReservations": "True",
+    "acceptsReservations": "https://www.centralbargiessen.de/#anfrage",
     "image": "https://www.centralbargiessen.de/media/img/og-image.jpg",
     "logo": "https://www.centralbargiessen.de/media/img/logo.webp",
     "url": "https://www.centralbargiessen.de/",
@@ -78,27 +78,20 @@
     </div>
     <nav class="btnbar hero__bar" aria-label="Schnellzugriff" data-hero-fade>
       <a href="#karte">Die Karte</a>
-      <a href="tel:+496419845337">Tisch anfragen</a>
+      <a href="#anfrage">Tisch anfragen</a>
     </nav>
   </section>
 
-  <!-- 2 · Geschichte (11eleven): Vollbild-Szenen wechseln beim Scrollen -->
+  <!-- 2 · Geschichte (11eleven): ein Film läuft durch, beim Scrollen wechselt nur der Satz -->
   <section class="story" id="geschichte" aria-label="Unsere Geschichte" data-story>
     <div class="story__stage">
-      <div class="story__scene">
-        <video data-v="leuchter" data-story-video muted loop playsinline preload="none" aria-hidden="true"></video>
+      <video class="story__video" data-v="story" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="story__lines">
         <p class="story__line">1991 gingen am Löbers Hof zum ersten Mal die Lichter an.</p>
-      </div>
-      <div class="story__scene">
-        <video data-v="kronleuchter" data-story-video muted loop playsinline preload="none" aria-hidden="true"></video>
-        <p class="story__line">Unter dem Dach hängen Lüster, an jeder Wand ein Bild.</p>
-      </div>
-      <div class="story__scene">
-        <video data-v="flaschen" data-story-video muted loop playsinline preload="none" aria-hidden="true"></video>
-        <p class="story__line">Die Flaschen wurden mehr. Die Abende länger.</p>
-      </div>
-      <div class="story__scene">
-        <video data-v="lampen" data-story-video muted loop playsinline preload="none" aria-hidden="true"></video>
+        <p class="story__line">Unter dem Dach hängen Lüster.</p>
+        <p class="story__line">An jeder Wand ein Bild.</p>
+        <p class="story__line">Die Flaschen wurden mehr.</p>
+        <p class="story__line">Die Abende länger.</p>
         <p class="story__line">Um Mitternacht will hier niemand nach Hause.</p>
       </div>
       <span class="story__label">Seit 1991</span>
@@ -200,24 +193,58 @@
     <div class="reserve__stage">
       <div class="collage" data-collage>
         <div class="collage__center">
-          <video data-v="salon" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <picture class="collage__bg">
+            <source media="(max-width: 760px)" srcset="/media/img/leselampen-m-1080.webp" width="1080" height="1920">
+            <img src="/media/img/leselampen-1920.webp" srcset="/media/img/leselampen-1920.webp 1920w, /media/img/leselampen-3840.webp 3840w" sizes="100vw" alt="Grüne Bankerlampen und Bücher auf dem Wandregal der Central Bar Gießen" width="1920" height="1080" loading="lazy" decoding="async">
+          </picture>
           <div class="reserve__text">
             <h2 id="res-h" class="display">Tisch anfragen</h2>
-            <p>Tische reservieren Sie am besten telefonisch. Für Gruppen und besondere Anlässe sind wir gern für Sie da.</p>
+            <p>Reservieren Sie online oder telefonisch. Für Gruppen und besondere Anlässe sind wir gern für Sie da.</p>
             <p class="reserve__hours" data-open-status>Täglich ab 16 Uhr geöffnet</p>
             <nav class="btnbar" aria-label="Reservierung">
+              <a href="#anfrage">Online anfragen</a>
               <a href="tel:+496419845337">0641 9845337</a>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=Central+Bar+L%C3%B6bers+Hof+10+35390+Gie%C3%9Fen" target="_blank" rel="noopener">Route planen</a>
             </nav>
           </div>
         </div>
         <img class="cp cp--a" src="/media/img/c-blau-900.webp" srcset="/media/img/c-blau-900.webp 900w, /media/img/c-blau-1800.webp 1800w" sizes="(max-width: 760px) 24vw, 18vw" alt="Blauer Cocktail mit Blüten – Central Bar Gießen" width="900" height="675" loading="lazy" decoding="async">
         <img class="cp cp--b" src="/media/img/c-leuchter-900.webp" srcset="/media/img/c-leuchter-900.webp 900w, /media/img/c-leuchter-1800.webp 1800w" sizes="(max-width: 760px) 32vw, 24vw" alt="Kristall-Lüster unter der Decke – Central Bar Gießen" width="900" height="600" loading="lazy" decoding="async">
-        <img class="cp cp--c" src="/media/img/c-martini-900.webp" srcset="/media/img/c-martini-900.webp 900w, /media/img/c-martini-1800.webp 1800w" sizes="(max-width: 760px) 20vw, 13vw" alt="Martini an der Bar – Central Bar Gießen" width="900" height="750" loading="lazy" decoding="async">
+        <img class="cp cp--c" src="/media/img/c-flaschen-900.webp" srcset="/media/img/c-flaschen-900.webp 900w, /media/img/c-flaschen-1800.webp 1800w" sizes="(max-width: 760px) 20vw, 13vw" alt="Champagnerflaschen im Regal – Central Bar Gießen" width="900" height="750" loading="lazy" decoding="async">
         <img class="cp cp--d" src="/media/img/c-blumen-900.webp" srcset="/media/img/c-blumen-900.webp 900w, /media/img/c-blumen-1800.webp 1800w" sizes="(max-width: 760px) 24vw, 20vw" alt="Blumen und grüne Bankerlampen an der Bar – Central Bar Gießen" width="900" height="506" loading="lazy" decoding="async">
-        <img class="cp cp--e" src="/media/img/c-tresen-900.webp" srcset="/media/img/c-tresen-900.webp 900w, /media/img/c-tresen-1800.webp 1800w" sizes="(max-width: 760px) 40vw, 36vw" alt="Tresen mit beleuchtetem Flaschenregal – Central Bar Gießen" width="900" height="321" loading="lazy" decoding="async">
-        <img class="cp cp--f" src="/media/img/c-coupe-900.webp" srcset="/media/img/c-coupe-900.webp 900w, /media/img/c-coupe-1800.webp 1800w" sizes="(max-width: 760px) 28vw, 21vw" alt="Rosa Cocktail in der Coupe – Central Bar Gießen" width="900" height="562" loading="lazy" decoding="async">
+        <img class="cp cp--e" src="/media/img/c-lounge-900.webp" srcset="/media/img/c-lounge-900.webp 900w, /media/img/c-lounge-1800.webp 1800w" sizes="(max-width: 760px) 40vw, 36vw" alt="Lounge mit Chesterfield-Sofa – Central Bar Gießen" width="900" height="321" loading="lazy" decoding="async">
+        <img class="cp cp--f" src="/media/img/c-regalseite-900.webp" srcset="/media/img/c-regalseite-900.webp 900w, /media/img/c-regalseite-1800.webp 1800w" sizes="(max-width: 760px) 28vw, 21vw" alt="Beleuchtetes Flaschenregal von der Seite – Central Bar Gießen" width="900" height="562" loading="lazy" decoding="async">
       </div>
+    </div>
+  </section>
+
+  <!-- 8 · Reservierungsanfrage: geht direkt an info@centralbargiessen.de (reservierung.php) -->
+  <section class="anfrage" id="anfrage" aria-labelledby="anfrage-h">
+    <div class="anfrage__inner">
+      <div class="anfrage__intro">
+        <p class="anfrage__kicker">Reservierung</p>
+        <h2 id="anfrage-h" class="display" data-mask><span>Ihre Anfrage</span></h2>
+        <p>Ihre Anfrage geht direkt an <a href="mailto:info@centralbargiessen.de">info@centralbargiessen.de</a>. Wir melden uns bei Ihnen. Lieber persönlich? Rufen Sie uns an: <a href="tel:+496419845337">0641 9845337</a>.</p>
+        <p class="anfrage__hours">So–Do 16–1 Uhr · Fr–Sa 16–2 Uhr</p>
+      </div>
+      <form class="form" action="/reservierung.php" method="post" novalidate data-form>
+        <div class="form__grid">
+          <label class="field field--wide"><span>Name *</span><input name="name" type="text" autocomplete="name" required maxlength="80"></label>
+          <label class="field"><span>E-Mail *</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+          <label class="field"><span>Telefon</span><input name="telefon" type="tel" autocomplete="tel" maxlength="40"></label>
+          <label class="field"><span>Datum *</span><input name="datum" type="date" required data-date></label>
+          <label class="field"><span>Uhrzeit *</span><select name="uhrzeit" required data-time><option value="">Bitte wählen</option></select></label>
+          <label class="field"><span>Personen *</span><select name="personen" required data-persons><option value="">Bitte wählen</option></select></label>
+          <label class="field field--wide"><span>Nachricht</span><textarea name="nachricht" rows="4" maxlength="1500" placeholder="Anlass, Wünsche, Sitzplatz …"></textarea></label>
+        </div>
+        <label class="form__hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <input type="hidden" name="t" data-t>
+        <label class="check"><input name="datenschutz" type="checkbox" value="ja" required><span>Ich habe die <a href="/datenschutz/" target="_blank">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. *</span></label>
+        <div class="form__foot">
+          <button class="form__send" type="submit"><span>Anfrage senden</span><svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>
+          <p class="form__note">* Pflichtfeld. Die Reservierung gilt erst nach unserer Bestätigung.</p>
+        </div>
+        <p class="form__status" role="status" aria-live="polite" data-status></p>
+      </form>
     </div>
   </section>
 
