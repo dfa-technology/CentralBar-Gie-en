@@ -176,13 +176,21 @@ def save(im, path, w, q=80):
     cv2.imwrite(str(path), r, [cv2.IMWRITE_WEBP_QUALITY, q] if str(path).endswith("webp") else [cv2.IMWRITE_JPEG_QUALITY, 84])
 
 
+# Alle Fotos für die Collage (Hochformat 4:5); x0 = linker Rand, Lounge ohne das Comic-Bild an der Wand
+COLLAGE = [("blau.jpg", "blau", 0), ("regalseite.jpg", "regalseite", 0), ("lounge.jpg", "lounge", .36),
+           ("blumen.jpg", "blumen", 0), ("tiki.jpg", "tiki", 0), ("martini.jpg", "martini", 0),
+           ("coupe.jpg", "coupe", 0), ("gruen.jpg", "gruen", 0), ("leuchter.jpg", "leuchter", 0),
+           ("5.webp", "kronleuchter", 0), ("flaschen.jpg", "flaschen", 0), ("lampen.jpg", "lampen", 0),
+           ("theke.jpg", "tresen", 0)]
+
+
 def images():
     # Kacheln für den Hero-Streifen, 600x840 (2x)
     for i, (f, cx, cy, z) in enumerate([("tiki.jpg", .5, .55, 1.0), ("martini.jpg", .5, .62, 1.0),
                                          ("coupe.jpg", .5, .55, 1.0), ("gruen.jpg", .5, .62, 1.0)]):
         cv2.imwrite(str(TIL / f"t{i + 1}.webp"), render(source(f), 600, 840, z, cx, cy), [cv2.IMWRITE_WEBP_QUALITY, 80])
     # Collage-Bilder (Hochformat 4:5), Lounge ohne den linken Teil (Comic-Bild an der Wand)
-    for f, out, x0 in [("blau.jpg", "blau", 0), ("regalseite.jpg", "regalseite", 0), ("lounge.jpg", "lounge", .36), ("blumen.jpg", "blumen", 0)]:
+    for f, out, x0 in COLLAGE:
         im = source(f)
         im = im[:, int(im.shape[1] * x0):]
         h, w = im.shape[:2]

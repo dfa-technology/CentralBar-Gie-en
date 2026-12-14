@@ -16,7 +16,7 @@ Erstellt von DFA Technology.
 5. **Angebot** (`#angebot`): riesige gestapelte Wörter mit Parallax, eine Lila-Karte „Die Karte“, die mitwandert, und ein gezeichneter Kringel, der den Text nicht mehr schneidet.
 6. **Karte** (`#karte`): Liste, ohne Fotos.
 7. **Fakten**: eine kleine und eine riesige Zeile, nur mit echten Daten, ohne Fotos.
-8. **Collage-Zoom / Reservierung** (`#reservieren`): ein Salon-Video in der Mitte, vier Fotos fliegen herein, die Collage zoomt auf Vollbild, dann erscheint „Tisch anfragen“. Der Footer schiebt sich darüber.
+8. **Collage-Zoom / Reservierung** (`#reservieren`): ein Salon-Video in der Mitte, alle 13 Fotos fliegen herein, die Collage zoomt auf Vollbild, dann erscheint „Tisch anfragen“. Der Footer schiebt sich darüber.
 9. **Footer** (`#kontakt`), in Lila:
    - Theken-Banner mit Logo
    - Schriftzug
@@ -24,13 +24,13 @@ Erstellt von DFA Technology.
    - DFA-Signatur
 10. **Handy-Leiste**: unten fest „Anrufen | Karte | Route“. Sie erscheint nach dem Hero und verschwindet am Footer und bei offenem Menü.
 
-**Jedes Foto kommt nur einmal vor:**
+**Fotos (außer in der Collage kommt jedes nur einmal vor):**
 
 | Stelle | Fotos |
 |---|---|
 | Hero-Kacheln | tiki, martini, coupe, gruen |
 | Geschichte | leuchter, kronleuchter (5.webp), flaschen, lampen |
-| Collage | Mitte: salon-Video (3.webp); außen: blau, lounge, regalseite, blumen |
+| Collage | Mitte: salon-Video (3.webp); außen alle 13 Fotos (auf Wunsch des Kunden als Galerie, hier also bewusst auch die Fotos von oben) |
 | Footer-Banner | theke |
 | OG-Bild | lounge |
 

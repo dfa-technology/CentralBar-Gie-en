@@ -153,10 +153,11 @@ p, dl, dd { margin: 0; }
 .story__stage { position: relative; }
 .story__scene { position: relative; height: 100svh; display: grid; place-items: center; overflow: hidden; }
 .story__scene video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.story__scene::after { content: ""; position: absolute; inset: 0; background: rgba(12, 8, 11, .42); }
+.story__scene::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(12, 8, 11, .78) 0%, rgba(12, 8, 11, .55) 55%, rgba(12, 8, 11, .4) 100%); }
 .story__line {
   position: relative; z-index: 1; max-width: 17ch; padding: 0 var(--pad); text-align: center;
-  font-family: var(--serif); font-style: italic; font-size: clamp(34px, 5.2vw, 88px); line-height: 1.04;
+  font-family: var(--serif); font-style: italic; font-weight: 600; font-size: clamp(34px, 5.2vw, 88px); line-height: 1.04;
+  color: #FFF1F1; text-shadow: 0 2px 6px rgba(0, 0, 0, .55), 0 6px 40px rgba(0, 0, 0, .75);
 }
 .story__label, .story__skip, .story__progress { display: none; }
 .motion-ok .story { height: 420svh; }
@@ -254,10 +255,20 @@ p, dl, dd { margin: 0; }
 .motion-ok .reserve__stage { position: sticky; top: 0; }
 .motion-ok .collage { transform: scale(.4); will-change: transform; }
 .motion-ok .cp { display: block; }
-.cp--a { left: -46%; top: 6%;   width: 40%; height: 74%; }
-.cp--b { left: 10%;  top: -80%; width: 40%; height: 74%; }
-.cp--c { left: 106%; top: -26%; width: 40%; height: 74%; }
-.cp--d { left: 50%;  top: 106%; width: 40%; height: 74%; }
+.cp { width: 24%; height: 44%; }
+.cp--1 { left: -26%; top: -52%; }
+.cp--2 { left: 2%; top: -48%; }
+.cp--3 { left: 30%; top: -56%; }
+.cp--4 { left: 58%; top: -50%; }
+.cp--5 { left: 86%; top: -54%; }
+.cp--6 { left: -54%; top: 2%; }
+.cp--7 { left: -54%; top: 52%; }
+.cp--8 { left: 130%; top: -4%; }
+.cp--9 { left: 130%; top: 46%; }
+.cp--10 { left: -8%; top: 106%; }
+.cp--11 { left: 24%; top: 112%; }
+.cp--12 { left: 56%; top: 104%; }
+.cp--13 { left: 88%; top: 110%; }
 /* Kontakt-Fläche schiebt sich über das stehende Bild (wie 11eleven) */
 .motion-ok main:has([data-reserve]) + .foot { position: relative; z-index: 2; margin-top: -100svh; }
 
@@ -318,10 +329,20 @@ p, dl, dd { margin: 0; }
   .stack__cardrail { position: relative; top: auto; bottom: auto; margin-top: 56px; }
   .pcard { position: relative; top: auto; width: 100%; aspect-ratio: auto; min-height: 130px; flex-direction: row; align-items: flex-end; }
   .motion-ok .reserve { height: 300svh; }
-  .cp--a { left: -62%; top: 14%;  width: 56%; height: 32%; }
-  .cp--b { left: -4%;  top: -38%; width: 56%; height: 32%; }
-  .cp--c { left: 106%; top: 4%;   width: 56%; height: 32%; }
-  .cp--d { left: 48%;  top: 106%; width: 56%; height: 32%; }
+  .cp { width: 44%; height: 25%; }
+  .cp--1 { left: 4%; top: -58%; }
+  .cp--2 { left: 52%; top: -54%; }
+  .cp--3 { left: 4%; top: -30%; }
+  .cp--4 { left: 52%; top: -26%; }
+  .cp--5 { left: -50%; top: 4%; }
+  .cp--6 { left: -50%; top: 36%; }
+  .cp--7 { left: -50%; top: 68%; }
+  .cp--8 { left: 106%; top: 10%; }
+  .cp--9 { left: 106%; top: 42%; }
+  .cp--10 { left: 4%; top: 104%; }
+  .cp--11 { left: 52%; top: 108%; }
+  .cp--12 { left: 4%; top: 134%; }
+  .cp--13 { left: 52%; top: 138%; }
   .foot__banner-img { height: 200px; }
   .foot__banner-logo { width: 104px; }
   .rows > div { grid-template-columns: 1fr; gap: 4px; }

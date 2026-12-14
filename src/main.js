@@ -1,6 +1,7 @@
 import "@fontsource/bebas-neue/latin-400.css";
 import "@fontsource-variable/inter/wght.css";
 import "@fontsource/bodoni-moda/latin-400-italic.css";
+import "@fontsource/bodoni-moda/latin-600-italic.css";
 import "./styles/main.css";
 
 import gsap from "gsap";
@@ -239,7 +240,7 @@ if (!reduce) {
     };
     gsap.timeline({ scrollTrigger: { trigger: reserve, start: "top 70%", end: small ? "top -95%" : "top -135%", scrub: small ? true : 0.6, invalidateOnRefresh: true } })
       .fromTo(pieces, { x: (i, el) => out(el).x, y: (i, el) => out(el).y, autoAlpha: 0 },
-        { x: 0, y: 0, autoAlpha: 1, ease: "power2.out", duration: 0.9, stagger: 0.06 }, 0)
+        { x: 0, y: 0, autoAlpha: 1, ease: "power2.out", duration: 0.9, stagger: 0.035 }, 0)
       .fromTo(".reserve__text", { autoAlpha: 0, y: 40 }, { autoAlpha: 0, y: 40, duration: 0.01 }, 0)
       .fromTo("[data-collage]", { scale: 0.4 }, { scale: 1, ease: "power2.inOut", duration: 2 }, 1)
       .to(".reserve__text", { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out" }, 2.7);
