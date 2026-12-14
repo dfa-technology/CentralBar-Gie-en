@@ -9,18 +9,30 @@ Erstellt von DFA Technology.
 2. **Hero**:
    - „CENTRAL BAR“ über die volle Breite, vom JS eingepasst
    - eine verteilte Wortzeile darunter
-   - der Bilderstreifen mit Logo
+   - der Bilderstreifen mit Logo (4 Drink-Fotos; auf dem Handy als 2×2-Raster)
    - eine Zwei-Zellen-Leiste „Die Karte | Tisch anfragen“
-3. **Geschichte** (`#geschichte`): sechs Vollbild-Szenen, die beim Scrollen ineinander blenden.
-4. **Angebot** (`#angebot`): riesige gestapelte Wörter mit Parallax, eine Lila-Karte „Die Karte“, die mitwandert, und ein gezeichneter Kringel.
-5. **Karte** (`#karte`): Liste mit schwebenden Fotos.
-6. **Fakten**: eine kleine und eine riesige Zeile, nur mit echten Daten.
-7. **Reservierung** (`#reservieren`): ein gerahmtes Video öffnet sich.
-8. **Footer** (`#kontakt`), in Lila:
-   - Bildstreifen und dicke Linie
+3. **Geschichte** (`#geschichte`): vier Vollbild-Szenen, die beim Scrollen ineinander blenden.
+4. **Philosophie** (`#philosophie`): der echte Text der alten Seite, das Oscar-Wilde-Zitat und der Hinweis für Geschäftskunden mit Link zu CentralTrade (https://www.central-trade.eu/).
+5. **Angebot** (`#angebot`): riesige gestapelte Wörter mit Parallax, eine Lila-Karte „Die Karte“, die mitwandert, und ein gezeichneter Kringel, der den Text nicht mehr schneidet.
+6. **Karte** (`#karte`): Liste, ohne Fotos.
+7. **Fakten**: eine kleine und eine riesige Zeile, nur mit echten Daten, ohne Fotos.
+8. **Collage-Zoom / Reservierung** (`#reservieren`): ein Salon-Video in der Mitte, vier Fotos fliegen herein, die Collage zoomt auf Vollbild, dann erscheint „Tisch anfragen“. Der Footer schiebt sich darüber.
+9. **Footer** (`#kontakt`), in Lila:
+   - Theken-Banner mit Logo
    - Schriftzug
    - Zeilen nach dem Muster Label – Linie – Wert
    - DFA-Signatur
+10. **Handy-Leiste**: unten fest „Anrufen | Karte | Route“. Sie erscheint nach dem Hero und verschwindet am Footer und bei offenem Menü.
+
+**Jedes Foto kommt nur einmal vor:**
+
+| Stelle | Fotos |
+|---|---|
+| Hero-Kacheln | tiki, martini, coupe, gruen |
+| Geschichte | leuchter, kronleuchter (5.webp), flaschen, lampen |
+| Collage | Mitte: salon-Video (3.webp); außen: blau, lounge, regalseite, blumen |
+| Footer-Banner | theke |
+| OG-Bild | lounge |
 
 Farben: Lila `#5B2350`, Hover `#7D3270`, Footer bis `#3A1534`, Schrift Blush `#F2CECE`.
 
@@ -28,7 +40,7 @@ Farben: Lila `#5B2350`, Hover `#7D3270`, Footer bis `#3A1534`, Schrift Blush `#F
 
 - Vite, GSAP + ScrollTrigger, Lenis. Lenis läuft nur mit dem Mausrad; auf Touch bleibt das native Scrollen.
 - Schriften lokal: Bebas Neue, Inter, Bodoni Moda kursiv.
-- Animiert werden nur transform und opacity (dazu clip-path beim Reservieren-Rahmen). Kein mix-blend-mode.
+- Animiert werden nur transform und opacity. Kein mix-blend-mode.
 - 4K-Pipeline:
   1. `tools/upscale.py` skaliert die Fotos per KI hoch (OpenCV EDSR x4) nach `source-media/upscaled/`.
   2. `tools/make_media.py` rendert daraus Videos in drei Stufen:
@@ -39,7 +51,7 @@ Farben: Lila `#5B2350`, Hover `#7D3270`, Footer bis `#3A1534`, Schrift Blush `#F
      | `hd` | 1920×1080 | 60 fps | Desktop |
      | `m` | 720×1280 | 60 fps | Handy, hochkant |
 
-     Dazu kommen Bilder in 1200 und 2400 px, Kacheln, Logo und das OG-Bild.
+     Dazu kommen Collage-Bilder in 800 und 1600 px, das Theken-Banner in 1600 und 3200 px, Kacheln, Logo und das OG-Bild. Einzelne Clips: `python3 tools/make_media.py m hd leuchter`.
   3. Das JS wählt die Stufe pro Gerät. Videos laden erst, wenn sie sichtbar werden.
 - Keine Tracking-Cookies, keine eingebetteten Karten (Maps nur als Link).
 

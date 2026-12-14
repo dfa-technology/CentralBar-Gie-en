@@ -6,12 +6,14 @@ Stufen
   hd   1920x1080, 60 fps  – Standard-Desktop, besonders flüssig
   m     720x1280, 60 fps  – Handy hochkant (eigene Bildausschnitte)
 
+Zusätzlich (img): Hero-Kacheln, Collage-Bilder, Footer-Banner, OG-Bild, Logo und Icons.
+
 Quelle: source-media/upscaled/*.webp (KI-hochskaliert, tools/upscale.py), sonst das Original.
 Jedes Bild wird einmal farblich bearbeitet (Logo-Aubergine in den Schatten, warme Lichter);
 pro Frame nur noch subpixel-genaue Transformation (OpenCV, kubisch) + Vignette.
 Frames werden direkt an ffmpeg gestreamt (kein Zwischenspeicher).
 
-Aufruf: python3 tools/make_media.py [hd|m|4k|img ...]   (ohne Argument: alles)
+Aufruf: python3 tools/make_media.py [hd|m|4k|img ...] [clipname ...]   (ohne Argument: alles)
 """
 import math
 import subprocess
@@ -44,7 +46,9 @@ def source(name):
     p = UP / (Path(name).stem + ".webp")
     img = cv2.imread(str(p if p.exists() else SRC / name), cv2.IMREAD_COLOR)
     if not p.exists():
-        img = cv2.resize(img, None, fx=4, fy=4, interpolation=cv2.INTER_LANCZOS4)
+        f = 5400 / max(img.shape[:2])
+        if f > 1:
+            img = cv2.resize(img, None, fx=f, fy=f, interpolation=cv2.INTER_LANCZOS4)
     a = img.astype(np.float32) / 255.0
     lum = a.mean(axis=2, keepdims=True)
     shadow = np.clip(1.0 - lum * 2.2, 0, 1)
@@ -150,45 +154,52 @@ def save_poster(fr, name, tier):
 
 
 # ---------- Drehbuch ----------
-HERO = {
-    "wide": [Shot("5.webp", 5, 1.04, 1.18, (.50, .40), (.50, .30)), Shot("2.webp", 5, 1.15, 1.04, (.62, .45), (.45, .50)),
-             Shot("7.webp", 5, 1.35, 1.48, (.55, .45), (.68, .45)), Shot("4.webp", 5, 1.18, 1.05, (.30, .55), (.60, .50))],
-    "m": [Shot("3.webp", 5, 1.02, 1.14, (.50, .45), (.55, .35)), Shot("5.webp", 5, 1.10, 1.02, (.52, .40), (.50, .50)),
-          Shot("2.webp", 5, 1.04, 1.14, (.45, .50), (.62, .48)), Shot("7.webp", 5, 1.30, 1.15, (.62, .50), (.52, .50))],
-}
+# Jedes Foto kommt auf der Seite genau einmal vor (Liste in README.md).
 CLIPS = {  # name: (Desktop-Shot, Handy-Shot)
+    "leuchter":     (Shot("leuchter.jpg", 4, 1.00, 1.12, (.50, .47), (.50, .40)), Shot("leuchter.jpg", 4, 1.02, 1.12, (.50, .50), (.50, .42))),
     "kronleuchter": (Shot("5.webp", 4, 1.03, 1.20, (.50, .45), (.50, .25)), Shot("5.webp", 4, 1.02, 1.12, (.50, .45), (.50, .30))),
-    "bar":          (Shot("2.webp", 4, 1.03, 1.15, (.45, .50), (.62, .45)), Shot("2.webp", 4, 1.02, 1.10, (.56, .55), (.66, .50))),
+    "flaschen":     (Shot("flaschen.jpg", 4, 1.05, 1.16, (.25, .55), (.55, .50)), Shot("flaschen.jpg", 4, 1.02, 1.10, (.18, .55), (.34, .50))),
+    "lampen":       (Shot("lampen.jpg", 4, 1.03, 1.14, (.40, .50), (.55, .45)), Shot("lampen.jpg", 4, 1.02, 1.10, (.30, .50), (.42, .45))),
     "salon":        (Shot("3.webp", 4, 1.02, 1.12, (.50, .55), (.55, .40)), Shot("3.webp", 4, 1.02, 1.12, (.50, .55), (.55, .40))),
-    "regal":        (Shot("4.webp", 4, 1.05, 1.16, (.25, .55), (.55, .50)), Shot("4.webp", 4, 1.02, 1.10, (.18, .55), (.34, .50))),
-    "bibliothek":   (Shot("7.webp", 4, 1.32, 1.45, (.58, .48), (.68, .44)), Shot("7.webp", 4, 1.05, 1.15, (.55, .50), (.62, .45))),
-    "terrasse":     (Shot("6.webp", 4, 1.02, 1.12, (.50, .65), (.50, .55)), Shot("6.webp", 4, 1.02, 1.12, (.50, .65), (.50, .55))),
 }
 
 
-def videos(tier):
-    write_montage("hero", HERO["m" if tier == "m" else "wide"], 1.2, tier)
+def videos(tier, only=None):
     for name, (desk, mob) in CLIPS.items():
+        if only and name not in only:
+            continue
         write_clip(name, mob if tier == "m" else desk, tier)
 
 
+def save(im, path, w, q=80):
+    r = cv2.resize(im, (w, round(im.shape[0] * w / im.shape[1])), interpolation=cv2.INTER_AREA)
+    cv2.imwrite(str(path), r, [cv2.IMWRITE_WEBP_QUALITY, q] if str(path).endswith("webp") else [cv2.IMWRITE_JPEG_QUALITY, 84])
+
+
 def images():
-    # Web-Bilder in 2 Breiten (1x/2x), Bibliothek ohne den linken Rand (Comic-Poster)
-    for src, out, crop in [("2.webp", "bar", None), ("3.webp", "salon", None), ("4.webp", "regal", None),
-                           ("5.webp", "kronleuchter", None), ("6.webp", "terrasse", None), ("7.webp", "bibliothek", .3)]:
-        im = source(src)
-        if crop:
-            im = im[:, int(im.shape[1] * crop):]
-        for w in (1200, 2400):
-            r = cv2.resize(im, (w, round(im.shape[0] * w / im.shape[1])), interpolation=cv2.INTER_AREA)
-            cv2.imwrite(str(IMG / f"{out}-{w}.webp"), r, [cv2.IMWRITE_WEBP_QUALITY, 80])
-    og = render(source("5.webp"), 1200, 630, 1.05, .5, .4)
+    # Kacheln für den Hero-Streifen, 600x840 (2x)
+    for i, (f, cx, cy, z) in enumerate([("tiki.jpg", .5, .55, 1.0), ("martini.jpg", .5, .62, 1.0),
+                                         ("coupe.jpg", .5, .55, 1.0), ("gruen.jpg", .5, .62, 1.0)]):
+        cv2.imwrite(str(TIL / f"t{i + 1}.webp"), render(source(f), 600, 840, z, cx, cy), [cv2.IMWRITE_WEBP_QUALITY, 80])
+    # Collage-Bilder (Hochformat 4:5), Lounge ohne den linken Teil (Comic-Bild an der Wand)
+    for f, out, x0 in [("blau.jpg", "blau", 0), ("regalseite.jpg", "regalseite", 0), ("lounge.jpg", "lounge", .36), ("blumen.jpg", "blumen", 0)]:
+        im = source(f)
+        im = im[:, int(im.shape[1] * x0):]
+        h, w = im.shape[:2]
+        if w / h > .8:  # auf 4:5 zuschneiden
+            nw = int(h * .8); im = im[:, (w - nw) // 2:(w - nw) // 2 + nw]
+        else:
+            nh = int(w / .8); im = im[(h - nh) // 2:(h - nh) // 2 + nh]
+        for wd in (800, 1600):
+            save(im, IMG / f"{out}-{wd}.webp", wd)
+    # Footer-Banner: Theke mit Hockern als breites Band
+    th = source("theke.jpg")
+    h, w = th.shape[:2]
+    band = th[int(h * .28):int(h * .28) + int(w / 3.6)]
+    for wd in (1600, 3200):
+        save(band, IMG / f"theke-{wd}.webp", wd, 78)
+    og = render(source("lounge.jpg"), 1200, 630, 1.0, .68, .45)
     cv2.imwrite(str(IMG / "og-image.jpg"), og, [cv2.IMWRITE_JPEG_QUALITY, 84])
-    # Kacheln für den Bilderstreifen, 600x840 (2x)
-    crops = [("4.webp", .12, .55, 1.0), ("2.webp", .32, .35, 1.3), ("3.webp", .62, .45, 1.6), ("6.webp", .45, .55, 1.25),
-             ("5.webp", .50, .28, 1.5), ("7.webp", .50, .55, 1.7), ("2.webp", .78, .40, 1.5), ("4.webp", .52, .55, 1.3)]
-    for i, (f, cx, cy, z) in enumerate(crops):
-        cv2.imwrite(str(TIL / f"t{i + 1}.webp"), render(source(f), 600, 840, z, cx, cy), [cv2.IMWRITE_WEBP_QUALITY, 78])
     # Logo
     logo = cv2.imread(str(UP / "1.webp") if (UP / "1.webp").exists() else str(SRC / "1.png"), cv2.IMREAD_UNCHANGED)
     if logo.shape[2] == 3:  # hochskaliertes Logo hat keinen Alphakanal -> Kreis-Maske
@@ -202,6 +213,7 @@ def images():
 
 
 if __name__ == "__main__":
-    jobs = sys.argv[1:] or ["img", "m", "hd", "4k"]
-    for j in jobs:
-        images() if j == "img" else videos(j)
+    args = sys.argv[1:] or ["img", "m", "hd", "4k"]
+    only = [a for a in args if a in CLIPS] or None  # z. B. "m hd leuchter" rendert nur diesen Clip
+    for j in [a for a in args if a not in CLIPS]:
+        images() if j == "img" else videos(j, only)

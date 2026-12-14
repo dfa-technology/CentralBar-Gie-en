@@ -15,8 +15,6 @@
   <meta property="og:description" content="Cocktails, Champagner und Gin unter Kristall-Lüstern. Löbers Hof 10, Gießen.">
   <meta property="og:url" content="https://www.centralbargiessen.de/">
   <meta property="og:image" content="https://www.centralbargiessen.de/media/img/og-image.jpg">
-  <link rel="preload" as="image" href="/media/video/hero-hd.webp" media="(min-width: 761px)">
-  <link rel="preload" as="image" href="/media/video/hero-m.webp" media="(max-width: 760px)">
   <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion-ok')</script>
   <script type="application/ld+json">
   {
@@ -47,9 +45,7 @@
 
   <!-- 1 · Hero: Schriftzug über die volle Breite (Hookah Place) + Bilderstreifen mit Logo (11eleven) -->
   <section class="hero" aria-label="Willkommen">
-    <div class="hero__bg">
-      <video data-v="hero" muted loop playsinline preload="none" aria-hidden="true"></video>
-    </div>
+    <div class="hero__bg" aria-hidden="true"></div>
     <div class="hero__top">
       <h1 class="wordmark" data-fit><span>Central</span><span>Bar</span></h1>
       <p class="spread" data-hero-fade><span>Seit 1991</span><span>Cocktails</span><span class="hide-s">Champagner</span><span class="hide-s">Gin</span><span>Gießen</span></p>
@@ -58,15 +54,11 @@
       <div class="strip__side strip__side--l">
         <img src="/media/tiles/t1.webp" alt="" width="600" height="840">
         <img src="/media/tiles/t2.webp" alt="" width="600" height="840">
-        <img src="/media/tiles/t3.webp" alt="" width="600" height="840">
-        <img src="/media/tiles/t4.webp" alt="" width="600" height="840">
       </div>
       <div class="strip__center"><img src="/media/img/logo.webp" alt="" width="640" height="640"></div>
       <div class="strip__side strip__side--r">
-        <img src="/media/tiles/t5.webp" alt="" width="600" height="840">
-        <img src="/media/tiles/t6.webp" alt="" width="600" height="840">
-        <img src="/media/tiles/t7.webp" alt="" width="600" height="840">
-        <img src="/media/tiles/t8.webp" alt="" width="600" height="840">
+        <img src="/media/tiles/t3.webp" alt="" width="600" height="840">
+        <img src="/media/tiles/t4.webp" alt="" width="600" height="840">
       </div>
     </div>
     <nav class="btnbar hero__bar" aria-label="Schnellzugriff" data-hero-fade>
@@ -79,40 +71,52 @@
   <section class="story" id="geschichte" aria-label="Unsere Geschichte" data-story>
     <div class="story__stage">
       <div class="story__scene">
-        <video data-v="kronleuchter" data-story-video muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video data-v="leuchter" data-story-video muted loop playsinline preload="none" aria-hidden="true"></video>
         <p class="story__line">1991 gingen am Löbers Hof zum ersten Mal die Lichter an.</p>
       </div>
       <div class="story__scene">
-        <video data-v="bar" data-story-video muted loop playsinline preload="none" aria-hidden="true"></video>
-        <p class="story__line">Erst kamen die Stammgäste. Dann ihre Freunde.</p>
-      </div>
-      <div class="story__scene">
-        <video data-v="salon" data-story-video muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video data-v="kronleuchter" data-story-video muted loop playsinline preload="none" aria-hidden="true"></video>
         <p class="story__line">Unter dem Dach hängen Lüster, an jeder Wand ein Bild.</p>
       </div>
       <div class="story__scene">
-        <video data-v="regal" data-story-video muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video data-v="flaschen" data-story-video muted loop playsinline preload="none" aria-hidden="true"></video>
         <p class="story__line">Die Flaschen wurden mehr. Die Abende länger.</p>
       </div>
       <div class="story__scene">
-        <video data-v="bibliothek" data-story-video muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video data-v="lampen" data-story-video muted loop playsinline preload="none" aria-hidden="true"></video>
         <p class="story__line">Um Mitternacht will hier niemand nach Hause.</p>
       </div>
-      <div class="story__scene">
-        <video data-v="terrasse" data-story-video muted loop playsinline preload="none" aria-hidden="true"></video>
-        <p class="story__line">Und im Sommer stehen die Tische draußen auf dem Platz.</p>
-      </div>
       <span class="story__label">Seit 1991</span>
-      <a class="story__skip" href="#angebot">Geschichte überspringen</a>
+      <a class="story__skip" href="#philosophie">Geschichte überspringen</a>
       <div class="story__progress" aria-hidden="true"><span></span></div>
     </div>
   </section>
 
-  <!-- 3 · Wort-Stapel (Hookah Place) mit mitwandernder Lila-Karte -->
+  <!-- 3 · Philosophie: Text von der bisherigen Website (Betreiber) -->
+  <section class="philo" id="philosophie" aria-labelledby="philo-h">
+    <p class="philo__kicker" data-fade>Unsere Philosophie</p>
+    <h2 id="philo-h" class="display philo__title" data-fade>Eleganz und Perfektion</h2>
+    <div class="philo__body">
+      <p class="philo__lead" data-fade>Mit der CentralBar haben wir einen Ort geschaffen, in dem man der Schnelllebigkeit des Alltags entfliehen kann.</p>
+      <p data-fade>Unsere Räumlichkeiten ermöglichen es, einen Augenblick aus den Gewohnheiten herauszutreten und hineinzugehen in ein anderes Zeitalter. Wir vereinen sowohl die mediterranen Züge des Orients, als auch den zeitlosen Stil der viktorianischen Epoche.</p>
+      <p data-fade>Lassen Sie sich davon überzeugen, dass ein wahrer Genuss nicht nur durch Essen und Trinken, sondern auch durch das Ambiente erreicht werden kann.</p>
+    </div>
+    <blockquote class="philo__quote" data-fade>
+      <p>„Der Kultivierte bedauert nie einen Genuss. Der Unkultivierte weiß überhaupt nicht, was ein Genuss ist.“</p>
+      <footer>Oscar Wilde</footer>
+    </blockquote>
+    <aside class="trade" aria-labelledby="trade-h" data-fade>
+      <h3 id="trade-h">Für Geschäftskunden</h3>
+      <p>Eine Möglichkeit für Geschäftskunden: Über unser Netzwerk können Sie Commodities erwerben. Besuchen Sie dazu gerne die Webseite von CentralTrade.</p>
+      <a class="trade__link" href="https://www.central-trade.eu/" target="_blank" rel="noopener">Zu CentralTrade <span aria-hidden="true">↗</span></a>
+    </aside>
+  </section>
+
+  <!-- 4 · Wort-Stapel (Hookah Place) mit mitwandernder Lila-Karte -->
   <section class="stack" id="angebot" aria-labelledby="stack-h">
     <div class="stack__intro">
       <h2 id="stack-h" class="doodle">Was bei uns<br>ins Glas<br>kommt
-        <svg viewBox="0 0 300 120" aria-hidden="true" preserveAspectRatio="none"><path d="M18 70 C 30 20, 250 8, 284 52 C 306 86, 150 116, 60 100 C 8 90, 2 60, 60 38 C 110 20, 200 22, 262 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 300 160" aria-hidden="true" preserveAspectRatio="none"><path d="M40 52 C 70 14, 250 6, 286 58 C 312 104, 210 156, 120 152 C 30 148, -4 108, 12 74 C 26 44, 100 22, 170 20 C 214 19, 250 26, 272 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
       </h2>
     </div>
     <div class="stack__words" aria-label="Unser Angebot">
@@ -130,16 +134,8 @@
     </div>
   </section>
 
-  <!-- 4 · Karte (11eleven): zentrierte Liste, schwebende Fotos -->
+  <!-- 5 · Karte (11eleven): zentrierte Liste -->
   <section class="menu-sec" id="karte" aria-labelledby="karte-h">
-    <div class="floaters" aria-hidden="true">
-      <img class="fl fl--1" data-speed="0.35" src="/media/img/regal-1200.webp" srcset="/media/img/regal-1200.webp 1200w, /media/img/regal-2400.webp 2400w" sizes="28vw" alt="" width="1200" height="800" loading="lazy">
-      <img class="fl fl--2" data-speed="0.18" src="/media/tiles/t3.webp" alt="" width="600" height="840" loading="lazy">
-      <img class="fl fl--3" data-speed="0.5" src="/media/tiles/t4.webp" alt="" width="600" height="840" loading="lazy">
-      <img class="fl fl--4" data-speed="0.25" src="/media/img/bar-1200.webp" srcset="/media/img/bar-1200.webp 1200w, /media/img/bar-2400.webp 2400w" sizes="26vw" alt="" width="1200" height="800" loading="lazy">
-      <img class="fl fl--5" data-speed="0.42" src="/media/tiles/t6.webp" alt="" width="600" height="840" loading="lazy">
-      <img class="fl fl--6" data-speed="0.3" src="/media/tiles/t5.webp" alt="" width="600" height="840" loading="lazy">
-    </div>
     <div class="menu-sec__list">
       <h2 id="karte-h" class="display">Die Karte</h2>
       <div class="mcat" data-fade>
@@ -176,26 +172,15 @@
     </div>
   </section>
 
-  <!-- 5 · Fakten (Hookah Place „Advantages“): kleine Zeile + riesige Zeile -->
+  <!-- 6 · Fakten (Hookah Place „Advantages“): kleine Zeile + riesige Zeile -->
   <section class="facts" aria-label="Gut zu wissen">
-    <div class="fact" data-fact>
-      <img class="fact__img fact__img--r" src="/media/img/kronleuchter-1200.webp" alt="" width="1200" height="798" loading="lazy">
-      <p class="fact__small">Jeden Abend</p>
-      <p class="fact__big">Ab 16 Uhr</p>
-    </div>
-    <div class="fact" data-fact>
-      <img class="fact__img fact__img--l" src="/media/img/bibliothek-1200.webp" alt="" width="1200" height="1143" loading="lazy">
-      <p class="fact__small">Freitag und Samstag</p>
-      <p class="fact__big">Bis 2 Uhr nachts</p>
-    </div>
-    <div class="fact" data-fact>
-      <img class="fact__img fact__img--r" src="/media/img/terrasse-1200.webp" alt="" width="1200" height="2534" loading="lazy">
-      <p class="fact__small">297 Google-Bewertungen</p>
-      <p class="fact__big">4,6 Sterne</p>
-    </div>
+    <div class="fact" data-fact><p class="fact__small">Jeden Abend</p><p class="fact__big">Ab 16 Uhr</p></div>
+    <div class="fact" data-fact><p class="fact__small">Freitag und Samstag</p><p class="fact__big">Bis 2 Uhr nachts</p></div>
+    <div class="fact" data-fact><p class="fact__small">Im Sommer</p><p class="fact__big">Tische auf dem Platz</p></div>
+    <div class="fact" data-fact><p class="fact__small">297 Google-Bewertungen</p><p class="fact__big">4,6 Sterne</p></div>
   </section>
 
-  <!-- 6 · Reservierung (11eleven): Fotos fliegen zu einer Collage zusammen, die Collage zoomt,
+  <!-- 7 · Reservierung (11eleven): Fotos fliegen zu einer Collage zusammen, die Collage zoomt,
        bis das Mittelbild den Bildschirm füllt; dann erscheint der Text -->
   <section class="reserve" id="reservieren" aria-labelledby="res-h" data-reserve>
     <div class="reserve__stage">
@@ -203,14 +188,10 @@
         <div class="collage__center">
           <video data-v="salon" muted loop playsinline preload="none" aria-hidden="true"></video>
         </div>
-        <img class="cp cp--a" src="/media/tiles/t1.webp" alt="" width="600" height="840" loading="lazy">
-        <img class="cp cp--b" src="/media/img/bar-1200.webp" alt="" width="1200" height="800" loading="lazy">
-        <img class="cp cp--c" src="/media/tiles/t6.webp" alt="" width="600" height="840" loading="lazy">
-        <img class="cp cp--d" src="/media/img/regal-1200.webp" alt="" width="1200" height="800" loading="lazy">
-        <img class="cp cp--e" src="/media/img/kronleuchter-1200.webp" alt="" width="1200" height="798" loading="lazy">
-        <img class="cp cp--f" src="/media/tiles/t3.webp" alt="" width="600" height="840" loading="lazy">
-        <img class="cp cp--g" src="/media/tiles/t8.webp" alt="" width="600" height="840" loading="lazy">
-        <img class="cp cp--h" src="/media/img/bibliothek-1200.webp" alt="" width="1200" height="1143" loading="lazy">
+        <img class="cp cp--a" src="/media/img/blau-800.webp" srcset="/media/img/blau-800.webp 800w, /media/img/blau-1600.webp 1600w" sizes="(max-width: 760px) 40vw, 24vw" alt="" width="800" height="1000" loading="lazy">
+        <img class="cp cp--b" src="/media/img/lounge-800.webp" srcset="/media/img/lounge-800.webp 800w, /media/img/lounge-1600.webp 1600w" sizes="(max-width: 760px) 40vw, 24vw" alt="" width="800" height="1000" loading="lazy">
+        <img class="cp cp--c" src="/media/img/regalseite-800.webp" srcset="/media/img/regalseite-800.webp 800w, /media/img/regalseite-1600.webp 1600w" sizes="(max-width: 760px) 40vw, 24vw" alt="" width="800" height="1000" loading="lazy">
+        <img class="cp cp--d" src="/media/img/blumen-800.webp" srcset="/media/img/blumen-800.webp 800w, /media/img/blumen-1600.webp 1600w" sizes="(max-width: 760px) 40vw, 24vw" alt="" width="800" height="1000" loading="lazy">
       </div>
       <div class="reserve__text">
         <h2 id="res-h" class="display">Tisch anfragen</h2>

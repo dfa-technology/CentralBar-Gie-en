@@ -118,8 +118,20 @@ function closeMenu() {
   menu.hidden = true; burger.setAttribute("aria-expanded", "false"); burger.setAttribute("aria-label", "Menü öffnen");
   hdr.classList.remove("menu-open"); document.body.style.overflow = ""; lenis?.start();
 }
-burger?.addEventListener("click", () => (menu.hidden ? openMenu() : closeMenu()));
+burger?.addEventListener("click", () => { menu.hidden ? openMenu() : closeMenu(); syncBar(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu && !menu.hidden) { closeMenu(); burger.focus(); } });
+
+const mbar = $("[data-mbar]");
+const foot = $(".foot");
+let footSeen = false;
+function syncBar() {
+  if (!mbar) return;
+  const past = window.scrollY > window.innerHeight * 0.8 || !$(".hero");
+  mbar.classList.toggle("is-on", past && !footSeen && (!menu || menu.hidden));
+}
+if (mbar && foot) new IntersectionObserver(([e]) => { footSeen = e.isIntersecting; syncBar(); }).observe(foot);
+window.addEventListener("scroll", syncBar, { passive: true });
+syncBar();
 
 // Header: nach dem Hero dunkel hinterlegt, beim Runterscrollen weg, beim Hochscrollen zurück
 if (hdr) {
@@ -205,21 +217,14 @@ if (!reduce) {
       scrollTrigger: { trigger: ".doodle", start: "top 80%", once: true } });
   }
 
-  /* Karte: schwebende Fotos mit unterschiedlicher Geschwindigkeit (nur Desktop) */
-  if (!small) $$(".fl").forEach((el) => {
-    gsap.fromTo(el, { yPercent: 0 }, { yPercent: -parseFloat(el.dataset.speed) * 260, ease: "none",
-      scrollTrigger: { trigger: ".menu-sec", start: "top bottom", end: "bottom top", scrub: true } });
-  });
   $$("[data-fade]").forEach((el) => {
     gsap.from(el, { autoAlpha: 0, y: 40, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
   });
 
-  /* Fakten: kleine Zeile, dann große Zeile; Foto driftet */
+  /* Fakten: kleine Zeile, dann große Zeile */
   $$("[data-fact]").forEach((el) => {
     gsap.from([el.querySelector(".fact__small"), el.querySelector(".fact__big")], { autoAlpha: 0, y: 50, duration: 1.1, stagger: 0.12, ease: "expo.out",
       scrollTrigger: { trigger: el, start: "top 82%", once: true } });
-    gsap.fromTo(el.querySelector(".fact__img"), { yPercent: 30 }, { yPercent: -50, ease: "none",
-      scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
   });
 
   /* Reservierung (11eleven): Fotos fliegen zur Collage zusammen, Collage zoomt bis das Mittelbild füllt */
