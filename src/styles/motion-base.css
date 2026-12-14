@@ -1,0 +1,17 @@
+/* DFA Motion Base – Startzustände nur, wenn JS läuft (.motion-ok) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+.motion-ok [data-reveal] { opacity: 0; visibility: hidden; }
+.motion-ok [data-split], .motion-ok [data-hero-title], .motion-ok [data-scrub-words] { visibility: hidden; }
+[data-img-reveal] { overflow: hidden; }
+
+.link-line { background: linear-gradient(currentColor 0 0) 0 100% / 0 1px no-repeat; transition: background-size .45s cubic-bezier(.16,1,.3,1); }
+.link-line:hover, .link-line:focus-visible { background-size: 100% 1px; }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
