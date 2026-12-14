@@ -71,5 +71,5 @@ node tools/qa_check.mjs http://localhost:4173/
 
 - Preise, Hauscocktails, Happy-Hour-Zeiten (auf der Seite als [FEHLT: …] markiert)
 - Impressum: Geschäftsführer der CentralBar GmbH fehlt noch (Pflichtangabe)
-- Datenschutz: Text des Kunden von der alten Seite. Die Abschnitte zu Google Web Fonts, Snowplow und Werbung passen nicht zur neuen Seite (Schriften lokal, kein Tracking) und sollten angepasst werden.
+- Datenschutz: Text des Kunden von der alten Seite; die Abschnitte zu Analyse, Schriftarten und Werbung sind an die neue Seite angepasst. Der allgemeine Cookie-Abschnitt beschreibt noch Cookie-Arten, die die neue Seite nicht setzt.
 - Story-Texte sind ein DFA-Entwurf – mit den Betreibern abstimmen
