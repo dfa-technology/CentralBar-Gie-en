@@ -222,14 +222,23 @@ if (!reduce) {
       scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
   });
 
-  /* Reservierung: gerahmtes Video öffnet sich auf volle Breite */
+  /* Reservierung (11eleven): Fotos fliegen zur Collage zusammen, Collage zoomt bis das Mittelbild füllt */
   const reserve = $("[data-reserve]");
   if (reserve) {
-    const from = small ? "inset(8% 6% 8% 6%)" : "inset(16% 12% 16% 12%)";
-    gsap.fromTo(".reserve__frame", { clipPath: from }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none",
-      scrollTrigger: { trigger: reserve, start: "top 75%", end: "top top", scrub: true } });
-    gsap.from(".reserve__text > *", { autoAlpha: 0, y: 24, duration: 1, stagger: 0.1, ease: "power3.out",
-      scrollTrigger: { trigger: reserve, start: "top 45%", once: true } });
+    const pieces = $$(".cp", reserve);
+    // Jedes Foto kommt von weiter außen (weg vom Mittelpunkt) und blendet auf
+    const out = (el) => {
+      const W = reserve.clientWidth, H = window.innerHeight;
+      const cx = el.offsetLeft + el.offsetWidth / 2 - W / 2, cy = el.offsetTop + el.offsetHeight / 2 - H / 2;
+      return { x: cx * 0.45, y: cy * 0.45 };
+    };
+    gsap.timeline({ scrollTrigger: { trigger: reserve, start: "top 70%", end: small ? "top -95%" : "top -135%", scrub: small ? true : 0.6, invalidateOnRefresh: true } })
+      .fromTo(pieces, { x: (i, el) => out(el).x, y: (i, el) => out(el).y, autoAlpha: 0 },
+        { x: 0, y: 0, autoAlpha: 1, ease: "power2.out", duration: 0.9, stagger: 0.06 }, 0)
+      .fromTo(".reserve__text", { autoAlpha: 0, y: 40 }, { autoAlpha: 0, y: 40, duration: 0.01 }, 0)
+      .fromTo("[data-collage]", { scale: 0.4 }, { scale: 1, ease: "power2.inOut", duration: 2 }, 1)
+      .to(".reserve__text", { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out" }, 2.7);
+    // Danach steht das Bild, und der Lila-Footer schiebt sich darüber (CSS: negativer Abstand)
   }
 
   /* Footer-Schriftzug kommt von unten */

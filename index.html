@@ -133,10 +133,10 @@
   <!-- 4 · Karte (11eleven): zentrierte Liste, schwebende Fotos -->
   <section class="menu-sec" id="karte" aria-labelledby="karte-h">
     <div class="floaters" aria-hidden="true">
-      <img class="fl fl--1" data-speed="0.35" src="/media/img/regal-1200.webp" srcset="/media/img/regal-1200.webp 1200w, /media/img/regal-2400.webp 2400w" sizes="22vw" alt="" width="1200" height="800" loading="lazy">
+      <img class="fl fl--1" data-speed="0.35" src="/media/img/regal-1200.webp" srcset="/media/img/regal-1200.webp 1200w, /media/img/regal-2400.webp 2400w" sizes="28vw" alt="" width="1200" height="800" loading="lazy">
       <img class="fl fl--2" data-speed="0.18" src="/media/tiles/t3.webp" alt="" width="600" height="840" loading="lazy">
       <img class="fl fl--3" data-speed="0.5" src="/media/tiles/t4.webp" alt="" width="600" height="840" loading="lazy">
-      <img class="fl fl--4" data-speed="0.25" src="/media/img/bar-1200.webp" srcset="/media/img/bar-1200.webp 1200w, /media/img/bar-2400.webp 2400w" sizes="20vw" alt="" width="1200" height="800" loading="lazy">
+      <img class="fl fl--4" data-speed="0.25" src="/media/img/bar-1200.webp" srcset="/media/img/bar-1200.webp 1200w, /media/img/bar-2400.webp 2400w" sizes="26vw" alt="" width="1200" height="800" loading="lazy">
       <img class="fl fl--5" data-speed="0.42" src="/media/tiles/t6.webp" alt="" width="600" height="840" loading="lazy">
       <img class="fl fl--6" data-speed="0.3" src="/media/tiles/t5.webp" alt="" width="600" height="840" loading="lazy">
     </div>
@@ -195,19 +195,32 @@
     </div>
   </section>
 
-  <!-- 6 · Reservierung (11eleven): gerahmtes Video öffnet sich -->
+  <!-- 6 · Reservierung (11eleven): Fotos fliegen zu einer Collage zusammen, die Collage zoomt,
+       bis das Mittelbild den Bildschirm füllt; dann erscheint der Text -->
   <section class="reserve" id="reservieren" aria-labelledby="res-h" data-reserve>
-    <div class="reserve__frame">
-      <video data-v="salon" muted loop playsinline preload="none" aria-hidden="true"></video>
-    </div>
-    <div class="reserve__text">
-      <h2 id="res-h" class="display">Tisch anfragen</h2>
-      <p>Tische reservieren Sie am besten telefonisch. Für Gruppen und besondere Anlässe sind wir gern für Sie da.</p>
-      <p class="reserve__hours" data-open-status>Täglich ab 16 Uhr geöffnet</p>
-      <nav class="btnbar" aria-label="Reservierung">
-        <a href="tel:+496419845337">0641 9845337</a>
-        <a href="https://www.google.com/maps/search/?api=1&query=Central+Bar+L%C3%B6bers+Hof+10+35390+Gie%C3%9Fen" target="_blank" rel="noopener">Route planen</a>
-      </nav>
+    <div class="reserve__stage">
+      <div class="collage" data-collage>
+        <div class="collage__center">
+          <video data-v="salon" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
+        <img class="cp cp--a" src="/media/tiles/t1.webp" alt="" width="600" height="840" loading="lazy">
+        <img class="cp cp--b" src="/media/img/bar-1200.webp" alt="" width="1200" height="800" loading="lazy">
+        <img class="cp cp--c" src="/media/tiles/t6.webp" alt="" width="600" height="840" loading="lazy">
+        <img class="cp cp--d" src="/media/img/regal-1200.webp" alt="" width="1200" height="800" loading="lazy">
+        <img class="cp cp--e" src="/media/img/kronleuchter-1200.webp" alt="" width="1200" height="798" loading="lazy">
+        <img class="cp cp--f" src="/media/tiles/t3.webp" alt="" width="600" height="840" loading="lazy">
+        <img class="cp cp--g" src="/media/tiles/t8.webp" alt="" width="600" height="840" loading="lazy">
+        <img class="cp cp--h" src="/media/img/bibliothek-1200.webp" alt="" width="1200" height="1143" loading="lazy">
+      </div>
+      <div class="reserve__text">
+        <h2 id="res-h" class="display">Tisch anfragen</h2>
+        <p>Tische reservieren Sie am besten telefonisch. Für Gruppen und besondere Anlässe sind wir gern für Sie da.</p>
+        <p class="reserve__hours" data-open-status>Täglich ab 16 Uhr geöffnet</p>
+        <nav class="btnbar" aria-label="Reservierung">
+          <a href="tel:+496419845337">0641 9845337</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Central+Bar+L%C3%B6bers+Hof+10+35390+Gie%C3%9Fen" target="_blank" rel="noopener">Route planen</a>
+        </nav>
+      </div>
     </div>
   </section>
 

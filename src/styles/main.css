@@ -30,6 +30,7 @@ body {
   -webkit-font-smoothing: antialiased; overflow-x: clip;
 }
 img, video { display: block; max-width: 100%; }
+img { height: auto; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 h1, h2, h3 { font-weight: 400; margin: 0; }
@@ -202,12 +203,12 @@ p, dl, dd { margin: 0; }
 .menu-sec { position: relative; padding: clamp(110px, 18vh, 200px) var(--pad); background: var(--ink-2); overflow: hidden; }
 .floaters { position: absolute; inset: 0; pointer-events: none; }
 .fl { position: absolute; object-fit: cover; opacity: .55; }
-.fl--1 { width: 22vw; aspect-ratio: 3/2; left: 3vw; top: 8%; }
-.fl--2 { width: 12vw; aspect-ratio: 5/7; right: 6vw; top: 14%; }
-.fl--3 { width: 10vw; aspect-ratio: 5/7; left: 9vw; top: 52%; }
-.fl--4 { width: 20vw; aspect-ratio: 3/2; right: 3vw; top: 58%; }
-.fl--5 { width: 9vw; aspect-ratio: 5/7; left: 24vw; top: 84%; }
-.fl--6 { width: 11vw; aspect-ratio: 5/7; right: 22vw; top: 36%; }
+.fl--1 { width: 28vw; aspect-ratio: 3/2; left: 3vw; top: 8%; }
+.fl--2 { width: 16vw; aspect-ratio: 5/7; right: 6vw; top: 14%; }
+.fl--3 { width: 14vw; aspect-ratio: 5/7; left: 9vw; top: 52%; }
+.fl--4 { width: 26vw; aspect-ratio: 3/2; right: 3vw; top: 58%; }
+.fl--5 { width: 13vw; aspect-ratio: 5/7; left: 24vw; top: 84%; }
+.fl--6 { width: 14vw; aspect-ratio: 5/7; right: 22vw; top: 36%; }
 .menu-sec__list { position: relative; max-width: 640px; margin: 0 auto; text-align: center; }
 .menu-sec__list h2 { font-size: clamp(80px, 12vw, 200px); margin-bottom: clamp(48px, 8vh, 90px); }
 .mcat { margin-bottom: clamp(48px, 7vh, 80px); }
@@ -223,21 +224,39 @@ p, dl, dd { margin: 0; }
 .fact { position: relative; text-align: center; }
 .fact__small { position: relative; z-index: 1; font-family: var(--display); font-size: clamp(22px, 2.2vw, 36px); letter-spacing: .06em; text-transform: uppercase; color: var(--blush-70); }
 .fact__big { position: relative; z-index: 1; font-family: var(--display); font-size: clamp(64px, 13vw, 240px); line-height: .86; text-transform: uppercase; }
-.fact__img { position: absolute; z-index: 0; width: clamp(140px, 18vw, 300px); aspect-ratio: 4/5; object-fit: cover; top: 10%; opacity: .75; }
+.fact__img { position: absolute; z-index: 0; width: clamp(180px, 22vw, 400px); aspect-ratio: 4/5; object-fit: cover; top: 10%; opacity: .75; }
 .fact__img--r { right: 6%; }
 .fact__img--l { left: 6%; }
 
 /* ---------- Reservierung ---------- */
-.reserve { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; }
-.reserve__frame { position: absolute; inset: 0; }
-.reserve__frame video { width: 100%; height: 100%; object-fit: cover; }
-.reserve__frame::after { content: ""; position: absolute; inset: 0; background: rgba(12, 8, 11, .55); }
-.motion-ok .reserve__frame { clip-path: inset(16% 12%); }
+.reserve { position: relative; }
+.reserve__stage { position: relative; height: 100svh; min-height: 560px; overflow: hidden; display: grid; place-items: center; }
+.collage { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.collage__center { position: absolute; inset: 0; overflow: hidden; }
+.collage__center video { width: 100%; height: 100%; object-fit: cover; }
+.collage__center::after { content: ""; position: absolute; inset: 0; background: rgba(12, 8, 11, .55); }
+.cp { position: absolute; object-fit: cover; display: none; }
 .reserve__text { position: relative; z-index: 1; width: min(760px, 100%); padding: clamp(80px, 12vh, 140px) var(--pad); text-align: center; display: grid; gap: 22px; justify-items: center; }
 .reserve__text h2 { font-size: clamp(72px, 11vw, 190px); }
 .reserve__text p { max-width: 42ch; color: var(--blush-70); }
 .reserve__text .reserve__hours { font-family: var(--display); font-size: 22px; letter-spacing: .06em; text-transform: uppercase; color: var(--blush); }
 .reserve .btnbar { width: 100%; max-width: 620px; margin-top: 12px; background: rgba(12, 8, 11, .45); }
+
+/* Mit Bewegung: Bühne bleibt stehen, Collage zoomt (Positionen in % der Bühne, Mitte = 0–100 %) */
+.motion-ok .reserve { height: 340svh; }
+.motion-ok .reserve__stage { position: sticky; top: 0; }
+.motion-ok .collage { transform: scale(.4); will-change: transform; }
+.motion-ok .cp { display: block; }
+.cp--a { left: -40%; top: -4%;  width: 30%; height: 58%; }
+.cp--b { left: 4%;   top: -58%; width: 46%; height: 50%; }
+.cp--c { left: 106%; top: -36%; width: 26%; height: 52%; }
+.cp--d { left: 106%; top: 24%;  width: 50%; height: 56%; }
+.cp--e { left: -22%; top: 106%; width: 60%; height: 52%; }
+.cp--f { left: 44%;  top: 106%; width: 30%; height: 62%; }
+.cp--g { left: -54%; top: 60%;  width: 28%; height: 52%; }
+.cp--h { left: 56%;  top: -62%; width: 42%; height: 56%; }
+/* Kontakt-Fläche schiebt sich über das stehende Bild (wie 11eleven) */
+.motion-ok main:has([data-reserve]) + .foot { position: relative; z-index: 2; margin-top: -100svh; }
 
 /* ---------- Footer in Lila (Hookah Place) ---------- */
 .foot { background: var(--lila-deep); color: var(--blush); }
@@ -293,7 +312,15 @@ p, dl, dd { margin: 0; }
   .pcard { position: relative; top: auto; width: 100%; aspect-ratio: auto; min-height: 130px; flex-direction: row; align-items: flex-end; }
   .floaters { display: none; }
   .fact__img { width: 32vw; opacity: .45; }
-  .motion-ok .reserve__frame { clip-path: inset(8% 6%); }
+  .motion-ok .reserve { height: 300svh; }
+  .cp--a { left: -44%; top: 8%;   width: 38%; height: 28%; }
+  .cp--b { left: -2%;  top: -38%; width: 62%; height: 32%; }
+  .cp--c { left: 106%; top: -22%; width: 42%; height: 30%; }
+  .cp--d { left: 106%; top: 14%;  width: 54%; height: 30%; }
+  .cp--e { left: -30%; top: 104%; width: 72%; height: 28%; }
+  .cp--f { left: 48%;  top: 104%; width: 46%; height: 32%; }
+  .cp--g { left: -50%; top: 42%;  width: 42%; height: 32%; }
+  .cp--h { left: 66%;  top: -36%; width: 46%; height: 28%; }
   .foot__strip { grid-template-columns: repeat(2, 1fr); }
   .foot__strip img:nth-child(n+3) { display: none; }
   .rows > div { grid-template-columns: 1fr; gap: 4px; }
