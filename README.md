@@ -71,5 +71,5 @@ node tools/qa_check.mjs http://localhost:4173/
 
 - Preise, Hauscocktails, Happy-Hour-Zeiten (auf der Seite als [FEHLT: …] markiert)
 - Impressum: Geschäftsführer der CentralBar GmbH fehlt noch (Pflichtangabe)
-- Datenschutz: Text des Kunden von der alten Seite; die Abschnitte zu Analyse, Schriftarten und Werbung sind an die neue Seite angepasst. Der allgemeine Cookie-Abschnitt beschreibt noch Cookie-Arten, die die neue Seite nicht setzt.
+- Datenschutz: Text des Kunden von der alten Seite; die Abschnitte zu Analyse, Schriftarten und Werbung sind an die neue Seite angepasst. Der Cookie-Abschnitt sagt jetzt, dass keine Cookies gesetzt werden.
 - Story-Texte sind ein DFA-Entwurf – mit den Betreibern abstimmen
