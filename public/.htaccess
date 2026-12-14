@@ -1,5 +1,9 @@
-# Hostinger/Apache: eigene 404-Seite, Caching für Medien
+# Hostinger/Apache: eigene 404-Seite, alte Unterseiten auf den Onepager umleiten, Caching
 ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteRule ^philosophie/?$ /#geschichte [R=301,NE,L]
+RewriteRule ^kontakt/?$ /#kontakt [R=301,NE,L]
+RewriteRule ^karte/?$ /#karte [R=301,NE,L]
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType video/mp4 "access plus 1 year"

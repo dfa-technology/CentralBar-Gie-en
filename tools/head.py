@@ -17,7 +17,7 @@ def head(title, desc, path, extra=""):
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="https://www.centralbargiessen.de{path}">
   <meta property="og:image" content="https://www.centralbargiessen.de/media/img/og-image.jpg">
-  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{document.documentElement.classList.add('motion-ok');if(!sessionStorage.getItem('cb-seen'))document.documentElement.classList.add('is-first')}}</script>{extra}
+  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{document.documentElement.classList.add('motion-ok')}}</script>{extra}
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>'''

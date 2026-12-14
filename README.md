@@ -3,45 +3,38 @@
 Neue Premium-Website für die Central Bar, Löbers Hof 10, 35390 Gießen (seit 1991).
 Erstellt von DFA Technology.
 
+## Aufbau (Onepager nach Referenz 11eleven)
+
+1. **Intro** – Video im Hintergrund, Bilderstreifen mit dem Logo in der Mitte, „Tisch anfragen“
+2. **Geschichte** (`#geschichte`) – feste Bühne, sechs Vollbild-Szenen blenden beim Scrollen ineinander, je eine Textzeile; „Geschichte überspringen“
+3. **Karte** (`#karte`) – zentrierte Liste mit schwebenden Fotos (Parallax), Logo als Wasserzeichen
+4. **Reservierung** (`#reservieren`) – gerahmtes Video öffnet sich beim Scrollen auf volle Breite
+5. **Kontakt** (`#kontakt`) – einfarbig in Blush, Telefon, Adresse, Live-Öffnungsstatus, DFA-Signatur
+
+Immer sichtbar: das Logo oben in der Mitte (wandert aus dem Intro nach oben) und unten links der Schalter zum Pausieren der Videos.
+Impressum und Datenschutz sind eigene Seiten. Die alten URLs `/philosophie/`, `/karte/`, `/kontakt/` leitet `public/.htaccess` per 301 auf die Abschnitte um.
+
 ## Technik
 
-- Stufe 2 (individuell): Vite (Mehrseiter, keine Onepage), GSAP + ScrollTrigger + SplitText, Lenis
-- Schriften lokal über Fontsource (Bodoni Moda, Jost) – keine Verbindung zu Google Fonts
-- Google Maps erst nach Klick bzw. Einwilligung
-- Seitenübergänge über die View Transitions API
-- Videos: aus den Fotos gerenderte Kamerafahrten (`tools/make_media.py`), H.264, `preload="none"`, starten erst im Sichtbereich; bei „Bewegung reduzieren“ nur Standbild
-
-## Seiten
-
-| URL | Datei |
-| --- | --- |
-| `/` | `index.html` |
-| `/philosophie/` | `philosophie/index.html` |
-| `/karte/` | `karte/index.html` |
-| `/kontakt/` | `kontakt/index.html` |
-| `/impressum/` | `impressum/index.html` |
-| `/datenschutz/` | `datenschutz/index.html` |
-| 404 | `404.html` |
-
-Die URLs entsprechen der alten Seite (`/philosophie/`, `/kontakt/`, `/impressum/`), damit Google-Rankings erhalten bleiben.
-Header und Footer liegen in `src/partials/` und werden beim Build eingesetzt. Öffnungszeiten und Kontaktdaten: `src/content.js`.
+- Vite, GSAP + ScrollTrigger, Lenis
+- Schriften lokal: Belleza (Optima-Charakter wie die Referenz), Bodoni Moda Italic für Zutaten
+- Videos: aus den Fotos gerenderte Kamerafahrten (`tools/make_media.py`), Kacheln für den Streifen (`tools/make_tiles.py`); Videos laden erst bei Bedarf, bei „Bewegung reduzieren“ nur Standbilder
+- Keine Tracking-Cookies, keine eingebetteten Karten (Maps nur als Link)
 
 ## Befehle
 
 ```bash
 npm install
-npm run dev        # lokale Vorschau
-npm run build      # fertige Seite in dist/
-npm run media      # Videos und Bilder aus source-media/ neu erzeugen (Python, Pillow, numpy, ffmpeg)
-node tools/qa_check.mjs http://localhost:4173/   # DFA-QA nach `npm run preview`
+npm run dev
+npm run build
+npm run media                       # Videos und Bilder neu erzeugen
+python3 tools/make_tiles.py         # Kacheln neu erzeugen
+node tools/qa_check.mjs http://localhost:4173/
 ```
 
-## Offen (vom Kunden zu liefern)
+## Offen (vom Kunden zu liefern, auf der Seite als [FEHLT: …] markiert)
 
-Alle Stellen sind auf der Seite mit `[FEHLT: …]` markiert:
-
-- Impressum: Firmenname/Rechtsform, Inhaber, E-Mail, ggf. USt-IdNr. und Registereintrag
-- Datenschutz: Hoster, Speicherdauer der Logfiles
-- Karte: Preise, Namen der Hauscocktails, Happy-Hour-Zeiten
-- Instagram-Profil, E-Mail-Adresse
-- Philosophie-Text: Entwurf von DFA – mit dem Original-Text der alten Seite abgleichen
+- Preise, Hauscocktails, Happy-Hour-Zeiten
+- Impressum: Firma/Rechtsform, Inhaber, E-Mail, ggf. USt-IdNr.
+- Datenschutz: Hoster
+- Story-Texte sind ein DFA-Entwurf – mit den Betreibern abstimmen

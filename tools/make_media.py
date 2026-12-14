@@ -144,7 +144,7 @@ def main():
         "bar":       ("2.webp", 1280, 852, 1.03, 1.15, (0.45, 0.50), (0.62, 0.45)),
         "salon":     ("3.webp", 900, 1200, 1.02, 1.12, (0.50, 0.55), (0.55, 0.40)),
         "regal":     ("4.webp", 1280, 852, 1.05, 1.16, (0.25, 0.55), (0.55, 0.50)),
-        "bibliothek": ("7.webp", 1280, 852, 1.04, 1.15, (0.30, 0.45), (0.55, 0.42)),
+        "bibliothek": ("7.webp", 1280, 852, 1.32, 1.45, (0.58, 0.48), (0.68, 0.44)),
         "kronleuchter": ("5.webp", 1280, 852, 1.03, 1.20, (0.50, 0.45), (0.50, 0.25)),
         "terrasse":  ("6.webp", 720, 1280, 1.02, 1.12, (0.50, 0.65), (0.50, 0.55)),
     }
@@ -158,6 +158,8 @@ def main():
     for name, out, w in [("2.webp", "bar", 1600), ("3.webp", "salon", 1000), ("4.webp", "regal", 1600),
                          ("5.webp", "kronleuchter", 1600), ("6.webp", "terrasse", 800), ("7.webp", "bibliothek", 1600)]:
         im = load(name)
+        if out == "bibliothek":  # linken Rand (Comic-Poster) wegschneiden
+            im = im.crop((int(im.width * .3), 0, im.width, im.height))
         if im.width > w:
             im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
         Image.fromarray(grade(np.asarray(im))).save(IMG / f"{out}.webp", "WEBP", quality=78, method=6)
