@@ -1,8 +1,27 @@
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-<a class="mark" href="/" aria-label="Central Bar – nach oben">
-  <img src="/media/img/logo.webp" alt="" width="320" height="320">
-</a>
+<header class="hdr" data-hdr>
+  <a class="hdr__brand" href="/" aria-label="Central Bar – Startseite">
+    <img src="/media/img/logo.webp" alt="" width="640" height="640">
+    <span>Central Bar</span>
+  </a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen" data-burger><span></span><span></span></button>
+  <nav class="hdr__links" aria-label="Schnellzugriff">
+    <a href="/#karte">Karte</a>
+    <a href="/#reservieren">Reservieren</a>
+  </nav>
+</header>
+<div class="overlay" id="menu" hidden data-menu>
+  <p class="overlay__word" aria-hidden="true">Menü</p>
+  <nav class="overlay__card" aria-label="Hauptmenü">
+    <a href="/#geschichte"><span>01</span>Geschichte</a>
+    <a href="/#angebot"><span>02</span>Angebot</a>
+    <a href="/#karte"><span>03</span>Die Karte</a>
+    <a href="/#reservieren"><span>04</span>Reservieren</a>
+    <a href="/#kontakt"><span>05</span>Kontakt</a>
+    <p class="overlay__meta"><a href="tel:+496419845337">0641 9845337</a> · Löbers Hof 10, Gießen</p>
+  </nav>
+</div>
 <button class="vtoggle" type="button" aria-pressed="false" aria-label="Videos pausieren" data-vtoggle>
-  <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
-  <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l11 7-11 7z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/></svg>
+  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg>
+  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
 </button>

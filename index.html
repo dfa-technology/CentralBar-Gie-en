@@ -2,11 +2,11 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Central Bar Gießen – Cocktailbar am Löbers Hof seit 1991</title>
   <meta name="description" content="Cocktails, Champagner und Gin unter Kristall-Lüstern: die Central Bar am Löbers Hof in Gießen. Seit 1991, täglich ab 16 Uhr geöffnet.">
   <link rel="canonical" href="https://www.centralbargiessen.de/">
-  <meta name="theme-color" content="#1c1114">
+  <meta name="theme-color" content="#0c080b">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -15,8 +15,8 @@
   <meta property="og:description" content="Cocktails, Champagner und Gin unter Kristall-Lüstern. Löbers Hof 10, Gießen.">
   <meta property="og:url" content="https://www.centralbargiessen.de/">
   <meta property="og:image" content="https://www.centralbargiessen.de/media/img/og-image.jpg">
-  <link rel="preload" as="image" href="/media/video/hero.webp" media="(min-width: 761px)">
-  <link rel="preload" as="image" href="/media/video/hero-mobile.webp" media="(max-width: 760px)">
+  <link rel="preload" as="image" href="/media/video/hero-hd.webp" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="/media/video/hero-m.webp" media="(max-width: 760px)">
   <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion-ok')</script>
   <script type="application/ld+json">
   {
@@ -41,81 +41,107 @@
   </script>
   <script type="module" src="/src/main.js"></script>
 </head>
-<body class="onepager">
+<body>
 <!--@header-->
 <main id="inhalt">
 
-  <!-- 1 · Intro: Video, Bilderstreifen, Logo in der Mitte -->
-  <section class="intro" aria-label="Willkommen">
-    <div class="intro__bg">
-      <video data-src="/media/video/hero.mp4" data-src-mobile="/media/video/hero-mobile.mp4"
-             poster="/media/video/hero.webp" data-poster-mobile="/media/video/hero-mobile.webp"
-             muted loop playsinline preload="none" aria-hidden="true"></video>
+  <!-- 1 · Hero: Schriftzug über die volle Breite (Hookah Place) + Bilderstreifen mit Logo (11eleven) -->
+  <section class="hero" aria-label="Willkommen">
+    <div class="hero__bg">
+      <video data-v="hero" poster="/media/video/hero-hd.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+    </div>
+    <div class="hero__top">
+      <h1 class="wordmark" data-fit><span>Central</span><span>Bar</span></h1>
+      <p class="spread" data-hero-fade><span>Seit 1991</span><span>Cocktails</span><span class="hide-s">Champagner</span><span class="hide-s">Gin</span><span>Gießen</span></p>
     </div>
     <div class="strip" aria-hidden="true">
       <div class="strip__side strip__side--l">
-        <img src="/media/tiles/t1.webp" alt="" width="300" height="420">
-        <img src="/media/tiles/t2.webp" alt="" width="300" height="420">
-        <img src="/media/tiles/t3.webp" alt="" width="300" height="420">
-        <img src="/media/tiles/t4.webp" alt="" width="300" height="420">
+        <img src="/media/tiles/t1.webp" alt="" width="600" height="840">
+        <img src="/media/tiles/t2.webp" alt="" width="600" height="840">
+        <img src="/media/tiles/t3.webp" alt="" width="600" height="840">
+        <img src="/media/tiles/t4.webp" alt="" width="600" height="840">
       </div>
-      <div class="strip__center"><img class="intro__logo" src="/media/img/logo.webp" alt="" width="320" height="320"></div>
+      <div class="strip__center"><img src="/media/img/logo.webp" alt="" width="640" height="640"></div>
       <div class="strip__side strip__side--r">
-        <img src="/media/tiles/t5.webp" alt="" width="300" height="420">
-        <img src="/media/tiles/t6.webp" alt="" width="300" height="420">
-        <img src="/media/tiles/t7.webp" alt="" width="300" height="420">
-        <img src="/media/tiles/t8.webp" alt="" width="300" height="420">
+        <img src="/media/tiles/t5.webp" alt="" width="600" height="840">
+        <img src="/media/tiles/t6.webp" alt="" width="600" height="840">
+        <img src="/media/tiles/t7.webp" alt="" width="600" height="840">
+        <img src="/media/tiles/t8.webp" alt="" width="600" height="840">
       </div>
     </div>
-    <h1 class="intro__title">Central Bar <span>Gießen · seit 1991</span></h1>
-    <a class="outline-btn intro__cta" href="tel:+496419845337">Tisch anfragen</a>
+    <nav class="btnbar hero__bar" aria-label="Schnellzugriff" data-hero-fade>
+      <a href="#karte">Die Karte</a>
+      <a href="tel:+496419845337">Tisch anfragen</a>
+    </nav>
   </section>
 
-  <!-- 2 · Geschichte: Vollbild-Szenen, die beim Scrollen wechseln -->
+  <!-- 2 · Geschichte (11eleven): Vollbild-Szenen wechseln beim Scrollen -->
   <section class="story" id="geschichte" aria-label="Unsere Geschichte" data-story>
     <div class="story__stage">
       <div class="story__scene">
-        <video data-story-video data-src="/media/video/kronleuchter.mp4" poster="/media/video/kronleuchter.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video data-v="kronleuchter" data-story-video poster="/media/video/kronleuchter-hd.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
         <p class="story__line">1991 gingen am Löbers Hof zum ersten Mal die Lichter an.</p>
       </div>
       <div class="story__scene">
-        <video data-story-video data-src="/media/video/bar.mp4" poster="/media/video/bar.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video data-v="bar" data-story-video poster="/media/video/bar-hd.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
         <p class="story__line">Erst kamen die Stammgäste. Dann ihre Freunde.</p>
       </div>
       <div class="story__scene">
-        <video data-story-video data-src="/media/video/salon.mp4" poster="/media/video/salon.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video data-v="salon" data-story-video poster="/media/video/salon-hd.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
         <p class="story__line">Unter dem Dach hängen Lüster, an jeder Wand ein Bild.</p>
       </div>
       <div class="story__scene">
-        <video data-story-video data-src="/media/video/regal.mp4" poster="/media/video/regal.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video data-v="regal" data-story-video poster="/media/video/regal-hd.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
         <p class="story__line">Die Flaschen wurden mehr. Die Abende länger.</p>
       </div>
       <div class="story__scene">
-        <video data-story-video data-src="/media/video/bibliothek.mp4" poster="/media/video/bibliothek.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video data-v="bibliothek" data-story-video poster="/media/video/bibliothek-hd.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
         <p class="story__line">Um Mitternacht will hier niemand nach Hause.</p>
       </div>
       <div class="story__scene">
-        <video data-story-video data-src="/media/video/terrasse.mp4" poster="/media/video/terrasse.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <video data-v="terrasse" data-story-video poster="/media/video/terrasse-hd.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
         <p class="story__line">Und im Sommer stehen die Tische draußen auf dem Platz.</p>
       </div>
-      <a class="story__skip" href="#karte">Geschichte überspringen</a>
+      <span class="story__label">Seit 1991</span>
+      <a class="story__skip" href="#angebot">Geschichte überspringen</a>
       <div class="story__progress" aria-hidden="true"><span></span></div>
     </div>
   </section>
 
-  <!-- 3 · Karte: zentrierte Liste, schwebende Fotos -->
+  <!-- 3 · Wort-Stapel (Hookah Place) mit mitwandernder Lila-Karte -->
+  <section class="stack" id="angebot" aria-labelledby="stack-h">
+    <div class="stack__intro">
+      <h2 id="stack-h" class="doodle">Was bei uns<br>ins Glas<br>kommt
+        <svg viewBox="0 0 300 120" aria-hidden="true" preserveAspectRatio="none"><path d="M18 70 C 30 20, 250 8, 284 52 C 306 86, 150 116, 60 100 C 8 90, 2 60, 60 38 C 110 20, 200 22, 262 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </h2>
+    </div>
+    <div class="stack__words" aria-label="Unser Angebot">
+      <p class="w w--m w--r" data-speed="-0.08">Champagner</p>
+      <p class="w w--xl w--l" data-speed="0.06">Cocktails</p>
+      <p class="w w--m w--c" data-speed="-0.04">Gin &amp; Tonic</p>
+      <p class="w w--xl w--r" data-speed="0.1">Signature</p>
+      <p class="w w--s w--l" data-speed="-0.1">Rum</p>
+      <p class="w w--l w--c" data-speed="0.05">Whisky</p>
+      <p class="w w--s w--r" data-speed="-0.06">Alkoholfrei</p>
+      <p class="w w--xl w--l" data-speed="0.08">Happy Hour</p>
+    </div>
+    <div class="stack__cardrail" aria-hidden="false">
+      <a class="pcard" href="#karte"><span>Die<br>Karte</span><small>Ansehen</small></a>
+    </div>
+  </section>
+
+  <!-- 4 · Karte (11eleven): zentrierte Liste, schwebende Fotos -->
   <section class="menu-sec" id="karte" aria-labelledby="karte-h">
     <div class="floaters" aria-hidden="true">
-      <img class="fl fl--1" data-speed="0.35" src="/media/img/regal.webp" alt="" width="1360" height="907" loading="lazy">
-      <img class="fl fl--2" data-speed="0.18" src="/media/tiles/t3.webp" alt="" width="300" height="420" loading="lazy">
-      <img class="fl fl--3" data-speed="0.5" src="/media/tiles/t4.webp" alt="" width="300" height="420" loading="lazy">
-      <img class="fl fl--4" data-speed="0.25" src="/media/img/bar.webp" alt="" width="1360" height="907" loading="lazy">
-      <img class="fl fl--5" data-speed="0.42" src="/media/tiles/t6.webp" alt="" width="300" height="420" loading="lazy">
-      <img class="fl fl--6" data-speed="0.3" src="/media/tiles/t5.webp" alt="" width="300" height="420" loading="lazy">
+      <img class="fl fl--1" data-speed="0.35" src="/media/img/regal-1200.webp" srcset="/media/img/regal-1200.webp 1200w, /media/img/regal-2400.webp 2400w" sizes="22vw" alt="" width="1200" height="800" loading="lazy">
+      <img class="fl fl--2" data-speed="0.18" src="/media/tiles/t3.webp" alt="" width="600" height="840" loading="lazy">
+      <img class="fl fl--3" data-speed="0.5" src="/media/tiles/t4.webp" alt="" width="600" height="840" loading="lazy">
+      <img class="fl fl--4" data-speed="0.25" src="/media/img/bar-1200.webp" srcset="/media/img/bar-1200.webp 1200w, /media/img/bar-2400.webp 2400w" sizes="20vw" alt="" width="1200" height="800" loading="lazy">
+      <img class="fl fl--5" data-speed="0.42" src="/media/tiles/t6.webp" alt="" width="600" height="840" loading="lazy">
+      <img class="fl fl--6" data-speed="0.3" src="/media/tiles/t5.webp" alt="" width="600" height="840" loading="lazy">
     </div>
-    <img class="menu-sec__watermark" src="/media/img/logo.webp" alt="" width="320" height="320" aria-hidden="true">
     <div class="menu-sec__list">
-      <h2 id="karte-h">Die Karte</h2>
+      <h2 id="karte-h" class="display">Die Karte</h2>
       <div class="mcat" data-fade>
         <h3>Cocktails</h3>
         <dl>
@@ -150,42 +176,42 @@
     </div>
   </section>
 
-  <!-- 4 · Reservierung: gerahmtes Bild öffnet sich -->
-  <section class="reserve" id="reservieren" aria-labelledby="res-h" data-reserve>
-    <div class="reserve__frame">
-      <video data-src="/media/video/salon.mp4" poster="/media/video/salon.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <!-- 5 · Fakten (Hookah Place „Advantages“): kleine Zeile + riesige Zeile -->
+  <section class="facts" aria-label="Gut zu wissen">
+    <div class="fact" data-fact>
+      <img class="fact__img fact__img--r" src="/media/img/kronleuchter-1200.webp" alt="" width="1200" height="798" loading="lazy">
+      <p class="fact__small">Jeden Abend</p>
+      <p class="fact__big">Ab 16 Uhr</p>
     </div>
-    <div class="reserve__text">
-      <h2 id="res-h">Tische in der Central Bar<br>reservieren Sie telefonisch.</h2>
-      <p>Für Gruppen und besondere Anlässe sind wir gern für Sie da.</p>
-      <p class="reserve__hours">Sonntag bis Donnerstag 16 – 1 Uhr · Freitag und Samstag 16 – 2 Uhr</p>
-      <a class="outline-btn" href="tel:+496419845337">Tisch anfragen</a>
+    <div class="fact" data-fact>
+      <img class="fact__img fact__img--l" src="/media/img/bibliothek-1200.webp" alt="" width="1200" height="1143" loading="lazy">
+      <p class="fact__small">Freitag und Samstag</p>
+      <p class="fact__big">Bis 2 Uhr nachts</p>
+    </div>
+    <div class="fact" data-fact>
+      <img class="fact__img fact__img--r" src="/media/img/terrasse-1200.webp" alt="" width="1200" height="2534" loading="lazy">
+      <p class="fact__small">297 Google-Bewertungen</p>
+      <p class="fact__big">4,6 Sterne</p>
     </div>
   </section>
 
-  <!-- 5 · Kontakt -->
-  <section class="contact" id="kontakt" aria-labelledby="kontakt-h">
-    <div class="contact__body">
-      <h2 id="kontakt-h">Kontakt</h2>
-      <p><a class="uline" href="tel:+496419845337">0641 9845337</a></p>
-      <p><a class="uline" href="https://www.google.com/maps/search/?api=1&query=Central+Bar+L%C3%B6bers+Hof+10+35390+Gie%C3%9Fen" target="_blank" rel="noopener">Löbers Hof 10, 35390 Gießen</a></p>
-      <p class="contact__status" data-open-status>Täglich ab 16 Uhr geöffnet</p>
+  <!-- 6 · Reservierung (11eleven): gerahmtes Video öffnet sich -->
+  <section class="reserve" id="reservieren" aria-labelledby="res-h" data-reserve>
+    <div class="reserve__frame">
+      <video data-v="salon" poster="/media/video/salon-hd.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
     </div>
-    <footer class="contact__foot">
-      <nav class="contact__links" aria-label="Rechtliches">
-        <a class="uline" href="/impressum/">Impressum</a>
-        <a class="uline" href="/datenschutz/">Datenschutz</a>
+    <div class="reserve__text">
+      <h2 id="res-h" class="display">Tisch anfragen</h2>
+      <p>Tische reservieren Sie am besten telefonisch. Für Gruppen und besondere Anlässe sind wir gern für Sie da.</p>
+      <p class="reserve__hours" data-open-status>Täglich ab 16 Uhr geöffnet</p>
+      <nav class="btnbar" aria-label="Reservierung">
+        <a href="tel:+496419845337">0641 9845337</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Central+Bar+L%C3%B6bers+Hof+10+35390+Gie%C3%9Fen" target="_blank" rel="noopener">Route planen</a>
       </nav>
-      <!-- DFA-Pflicht-Signatur: mittig im Footer, nur diese zwei Elemente (Website-Regeln, 21.11.2026) -->
-      <div class="dfa-signatur" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 0 8px;text-align:center;">
-        <span style="font-size:12px;letter-spacing:.04em;opacity:.7;">Erstellt von:</span>
-        <a href="https://dfa-technology.de/" target="_blank" rel="noopener" style="display:inline-block;line-height:0;">
-          <img src="/dfa-logo-240.webp" alt="DFA Technology – Digital Flow Automation" width="110" height="110" loading="lazy" style="width:110px;height:auto;">
-        </a>
-      </div>
-    </footer>
+    </div>
   </section>
 
 </main>
+<!--@footer-->
 </body>
 </html>
